@@ -1,0 +1,543 @@
+const SHEET_ID = "11XZFgihSfS2jIJ2lAHq2QIbx124e0d82H2QXriQiRUY";
+const SHEETS = {
+  tournaments: 1037960129,
+  teams: 2038999438,
+  groups: 725015855,
+  matches: 1975142640,
+  knockout: 1812437391,
+  rankings: 19346084
+};
+
+const state = {
+  tournamentId: "JP2027",
+  category: "U10",
+  stage: "teams",
+  data: null
+};
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let quoted = false;
+  for (let i = 0; i < text.length; i += 1) {
+    const char = text[i];
+    if (quoted) {
+      if (char === '"') {
+        if (text[i + 1] === '"') {
+          cell += '"';
+          i += 1;
+        } else {
+          quoted = false;
+        }
+      } else {
+        cell += char;
+      }
+    } else if (char === '"') {
+      quoted = true;
+    } else if (char === ",") {
+      row.push(cell);
+      cell = "";
+    } else if (char === "\n") {
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = "";
+    } else if (char !== "\r") {
+      cell += char;
+    }
+  }
+  if (cell || row.length) {
+    row.push(cell);
+    rows.push(row);
+  }
+  const headers = (rows.shift() || []).map((header) => header.trim());
+  return rows
+    .filter((item) => item.some((value) => String(value).trim() !== ""))
+    .map((item) => Object.fromEntries(headers.map((header, index) => [header, (item[index] || "").trim()])));
+}
+
+async function fetchSheet(gid) {
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${gid}`;
+  const response = await fetch(url, { cache: "no-store" });
+  if (!response.ok) throw new Error(`sheet ${gid}`);
+  return parseCsv(await response.text());
+}
+
+function scoreOf(value) {
+  if (value === "" || value == null) return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
+function teamMap(teams) {
+  return new Map(teams.map((team) => [team.team_id, team]));
+}
+
+function initials(name) {
+  const clean = String(name || "").replace(/\s+/g, "");
+  return clean.slice(0, 2) || "—";
+}
+
+function logoMarkup(team) {
+  if (team?.logo_url) {
+    return `<img src="${escapeHtml(team.logo_url)}" alt="${escapeHtml(team.name)}">`;
+  }
+  return `<span>${escapeHtml(initials(team?.name))}</span>`;
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function emptyStat() {
+  return { played: 0, won: 0, drawn: 0, lost: 0, gf: 0, ga: 0, gd: 0, pts: 0, hasScore: false };
+}
+
+function applyResult(stat, scored, conceded) {
+  stat.played += 1;
+  stat.gf += scored;
+  stat.ga += conceded;
+  stat.gd = stat.gf - stat.ga;
+  stat.hasScore = true;
+  if (scored > conceded) {
+    stat.won += 1;
+    stat.pts += 3;
+  } else if (scored === conceded) {
+    stat.drawn += 1;
+    stat.pts += 1;
+  } else {
+    stat.lost += 1;
+  }
+}
+
+function blockComplete(matches) {
+  return matches.length > 0 && matches.every((match) => scoreOf(match.home_score) != null && scoreOf(match.away_score) != null);
+}
+
+function rankRows(rows) {
+  return [...rows].sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf || a.slot - b.slot);
+}
+
+function buildModel(raw) {
+  const teams = teamMap(raw.teams);
+  const tournaments = raw.tournaments;
+  return { ...raw, teams, tournaments };
+}
+
+function categoryTeams(model, tournamentId, category) {
+  return model.dataTeams
+    .filter((team) => team.tournament_id === tournamentId && team.category === category)
+    .sort((a, b) => a.block.localeCompare(b.block) || Number(a.slot) - Number(b.slot));
+}
+
+function categoryGroups(model, tournamentId, category) {
+  const groups = model.groups.filter((row) => row.tournament_id === tournamentId && row.category === category);
+  const blocks = [...new Set(groups.map((row) => row.block))];
+  return blocks.map((block) => ({
+    block,
+    slots: groups
+      .filter((row) => row.block === block)
+      .sort((a, b) => Number(a.slot) - Number(b.slot))
+      .map((row) => ({ ...row, team: model.teams.get(row.team_id) }))
+  }));
+}
+
+function categoryMatches(model, tournamentId, category) {
+  return model.matches.filter((row) => row.tournament_id === tournamentId && row.category === category);
+}
+
+function standingsFor(model, tournamentId, category) {
+  const groups = categoryGroups(model, tournamentId, category);
+  const matches = categoryMatches(model, tournamentId, category);
+  return groups.map((group) => {
+    const blockMatches = matches.filter((match) => match.block === group.block);
+    const complete = blockComplete(blockMatches);
+    const rows = group.slots.map((slot) => {
+      const stat = emptyStat();
+      blockMatches.forEach((match) => {
+        const home = scoreOf(match.home_score);
+        const away = scoreOf(match.away_score);
+        if (home == null || away == null) return;
+        if (match.home_team_id === slot.team_id) applyResult(stat, home, away);
+        if (match.away_team_id === slot.team_id) applyResult(stat, away, home);
+      });
+      return { ...slot, ...stat, rank: "" };
+    });
+    if (complete) {
+      rankRows(rows).forEach((row, index) => {
+        row.rank = index + 1;
+      });
+    }
+    return { block: group.block, complete, rows, matches: blockMatches };
+  });
+}
+
+function standingLookup(standings) {
+  const map = new Map();
+  standings.forEach((group) => {
+    group.rows.forEach((row) => {
+      if (row.rank) map.set(`${row.team?.category || ""} ${group.block} ${row.rank}位`, row);
+    });
+  });
+  return map;
+}
+
+function resolveLabel(label, model, standings, knockoutResults) {
+  const text = String(label || "").trim();
+  const rankMatch = text.match(/^(U\d+)\s+([A-D])\s+(\d)位$/);
+  if (rankMatch) {
+    const group = standings.find((item) => item.block === rankMatch[2]);
+    const row = group?.rows.find((item) => String(item.rank) === rankMatch[3]);
+    return {
+      source: text,
+      team: row?.team || null
+    };
+  }
+  const found = knockoutResults.get(text);
+  if (found) return found;
+  return { source: text, team: null };
+}
+
+function sideFor(match, which, model, standings, resolved) {
+  const teamId = which === "home" ? match.home_team_id : match.away_team_id;
+  const source = which === "home" ? match.home_source : match.away_source;
+  if (teamId && model.teams.get(teamId)) return { source, team: model.teams.get(teamId) };
+  return resolveLabel(source, model, standings, resolved);
+}
+
+function rememberResult(match, resolved) {
+  if (!match.winner) return;
+  if (match.winner_label) resolved.set(match.winner_label, match.winner);
+  if (match.round.includes("準々決")) {
+    resolved.set(`準々決勝${match.slotIndex}勝者`, match.winner);
+    resolved.set(`${match.bracket} 準々決勝${match.slotIndex}勝者`, match.winner);
+  }
+  if (match.round.includes("準決") && !match.round.includes("準々")) {
+    resolved.set(`${match.bracket} 準決勝${match.slotIndex}勝者`, match.winner);
+    resolved.set(`${match.bracket} 準決勝${match.slotIndex}敗者`, match.loser);
+    resolved.set(`準決勝${match.slotIndex}勝者`, match.winner);
+    resolved.set(`準決勝${match.slotIndex}敗者`, match.loser);
+  }
+  if (match.round.includes("決勝") && !match.round.includes("準")) {
+    resolved.set(`${match.bracket} 優勝`, match.winner);
+    resolved.set(`${match.bracket} 準優勝`, match.loser);
+  }
+  if (match.round.includes("3位")) {
+    resolved.set(`${match.bracket} 3位`, match.winner);
+    resolved.set(`${match.bracket} 4位`, match.loser);
+  }
+}
+
+function knockoutResults(model, tournamentId, category, standings) {
+  const sourceMatches = model.knockout.filter((row) => row.tournament_id === tournamentId && row.category === category);
+  const resolved = new Map();
+  const counters = new Map();
+  let view = sourceMatches.map((match) => {
+    const key = `${match.bracket}|${match.round}`;
+    const slotIndex = (counters.get(key) || 0) + 1;
+    counters.set(key, slotIndex);
+    const home = sideFor(match, "home", model, standings, resolved);
+    const away = sideFor(match, "away", model, standings, resolved);
+    const homeScore = scoreOf(match.home_score);
+    const awayScore = scoreOf(match.away_score);
+    let winner = null;
+    let loser = null;
+    if (homeScore != null && awayScore != null && homeScore !== awayScore) {
+      winner = homeScore > awayScore ? home : away;
+      loser = homeScore > awayScore ? away : home;
+    }
+    const item = { ...match, slotIndex, home, away, homeScore, awayScore, winner, loser };
+    rememberResult(item, resolved);
+    return item;
+  });
+
+  view = view.map((match) => {
+    const home = sideFor(match, "home", model, standings, resolved);
+    const away = sideFor(match, "away", model, standings, resolved);
+    let winner = null;
+    let loser = null;
+    if (match.homeScore != null && match.awayScore != null && match.homeScore !== match.awayScore) {
+      winner = match.homeScore > match.awayScore ? home : away;
+      loser = match.homeScore > match.awayScore ? away : home;
+    }
+    const item = { ...match, home, away, winner, loser };
+    rememberResult(item, resolved);
+    return item;
+  });
+
+  const leagues = [...new Set(view.filter((match) => match.bracket.includes("リーグ")).map((match) => match.bracket))];
+  leagues.forEach((bracket) => {
+    const leagueMatches = view.filter((match) => match.bracket === bracket);
+    if (!blockComplete(leagueMatches)) return;
+    const table = new Map();
+    leagueMatches.forEach((match) => {
+      [match.home, match.away].forEach((side) => {
+        const key = side.team?.team_id || side.source;
+        if (!table.has(key)) table.set(key, { side, ...emptyStat() });
+      });
+      applyResult(table.get(match.home.team?.team_id || match.home.source), match.homeScore, match.awayScore);
+      applyResult(table.get(match.away.team?.team_id || match.away.source), match.awayScore, match.homeScore);
+    });
+    const ranked = [...table.values()].sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf);
+    if (ranked[0]) resolved.set(`${bracket} 1位`, ranked[0].side);
+  });
+
+  return { matches: view, resolved };
+}
+
+function displaySide(side) {
+  if (side.team) {
+    return `<span class="side-team">${logoMarkup(side.team)}<b>${escapeHtml(side.team.name)}</b></span><small>${escapeHtml(side.source)}</small>`;
+  }
+  return `<span class="side-source">${escapeHtml(side.source || "未定")}</span>`;
+}
+
+function scoreText(value) {
+  return value == null ? "" : String(value);
+}
+
+function statText(row, key) {
+  return row.hasScore ? String(row[key]) : "";
+}
+
+function renderTeams(model) {
+  const teams = categoryTeams(model, state.tournamentId, state.category);
+  if (!teams.length) return `<p class="muted">参加チームは準備中です。</p>`;
+  return `<div class="team-grid">${teams.map((team) => `
+    <article class="team-card">
+      <header>
+        <div class="team-logo">${logoMarkup(team)}</div>
+        <div>
+          <p class="team-country">${escapeHtml(team.country || "国未定")}</p>
+          <h3>${escapeHtml(team.name)}</h3>
+        </div>
+      </header>
+      <p>${escapeHtml(team.message || "メッセージは準備中です。")}</p>
+      <footer>${escapeHtml(team.category)} · ${escapeHtml(team.block)}ブロック ${escapeHtml(team.slot)}</footer>
+    </article>
+  `).join("")}</div>`;
+}
+
+function renderGroups(model) {
+  const standings = standingsFor(model, state.tournamentId, state.category);
+  return standings.map((group) => `
+    <article class="block-card">
+      <header>
+        <p class="kicker">${escapeHtml(state.category)}</p>
+        <h3>${escapeHtml(group.block)}ブロック</h3>
+      </header>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>順位</th><th>クラブ</th><th>試</th><th>勝</th><th>分</th><th>負</th><th>得</th><th>失</th><th>差</th><th>勝点</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${group.rows.map((row) => `
+              <tr>
+                <td>${row.rank || ""}</td>
+                <td class="club-cell"><span class="mini-logo">${logoMarkup(row.team)}</span>${escapeHtml(row.team?.name || "未定")}</td>
+                <td>${statText(row, "played")}</td>
+                <td>${statText(row, "won")}</td>
+                <td>${statText(row, "drawn")}</td>
+                <td>${statText(row, "lost")}</td>
+                <td>${statText(row, "gf")}</td>
+                <td>${statText(row, "ga")}</td>
+                <td>${statText(row, "gd")}</td>
+                <td>${statText(row, "pts")}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+      <div class="fixture-list">
+        ${group.matches.map((match) => {
+          const home = model.teams.get(match.home_team_id);
+          const away = model.teams.get(match.away_team_id);
+          const hs = scoreOf(match.home_score);
+          const as = scoreOf(match.away_score);
+          return `<div class="fixture">
+            <span>${escapeHtml(home?.name || match.home_team_id)}</span>
+            <b>${hs == null && as == null ? "—" : `${scoreText(hs)} - ${scoreText(as)}`}</b>
+            <span>${escapeHtml(away?.name || match.away_team_id)}</span>
+          </div>`;
+        }).join("")}
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderKnockout(model) {
+  const standings = standingsFor(model, state.tournamentId, state.category);
+  const { matches } = knockoutResults(model, state.tournamentId, state.category, standings);
+  const brackets = [...new Set(matches.map((match) => match.bracket))];
+  return brackets.map((bracket) => `
+    <section class="bracket-block">
+      <h3>${escapeHtml(bracket)}</h3>
+      <div class="bracket-grid">
+        ${matches.filter((match) => match.bracket === bracket).map((match) => `
+          <article class="bracket-match">
+            <p class="kicker">${escapeHtml(match.round)}</p>
+            <div class="bracket-side">${displaySide(match.home)}<b>${scoreText(match.homeScore)}</b></div>
+            <div class="bracket-side">${displaySide(match.away)}<b>${scoreText(match.awayScore)}</b></div>
+          </article>
+        `).join("")}
+      </div>
+    </section>
+  `).join("");
+}
+
+function renderResults(model) {
+  const standings = standingsFor(model, state.tournamentId, state.category);
+  const knockout = knockoutResults(model, state.tournamentId, state.category, standings);
+  const rankingRows = model.rankings.filter((row) => row.tournament_id === state.tournamentId && row.category === state.category);
+  const pointsReady = standings.some((group) => group.rows.some((row) => row.hasScore));
+  return `
+    <section class="result-panel">
+      <h3>最終順位</h3>
+      <ol class="rank-list">
+        ${rankingRows.map((row) => {
+          const resolved = knockout.resolved.get(row.source);
+          const team = row.team_id ? model.teams.get(row.team_id) : resolved?.team;
+          return `<li>
+            <b>${escapeHtml(row.rank)}</b>
+            <div>
+              <strong>${escapeHtml(row.label)}</strong>
+              <span>${escapeHtml(team?.name || row.source)}</span>
+            </div>
+          </li>`;
+        }).join("")}
+      </ol>
+    </section>
+    <section class="result-panel">
+      <h3>予選勝ち点</h3>
+      ${standings.map((group) => `
+        <div class="points-block">
+          <h4>${escapeHtml(group.block)}ブロック</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>順位</th><th>クラブ</th><th>勝点</th><th>得失</th></tr></thead>
+              <tbody>
+                ${(group.complete ? rankRows(group.rows) : group.rows).map((row) => `
+                  <tr>
+                    <td>${row.rank || ""}</td>
+                    <td>${escapeHtml(row.team?.name || "未定")}</td>
+                    <td>${statText(row, "pts")}</td>
+                    <td>${statText(row, "gd")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `).join("")}
+      ${pointsReady ? "" : `<p class="muted">予選のスコアが入ると、勝ち点と順位をここに集計します。</p>`}
+    </section>
+  `;
+}
+
+function currentTournament(model) {
+  return model.tournaments.find((item) => item.tournament_id === state.tournamentId) || model.tournaments[0];
+}
+
+function renderCup(model) {
+  const tournament = currentTournament(model);
+  const categories = String(tournament?.categories || "").split(",").map((item) => item.trim()).filter(Boolean);
+  if (!categories.includes(state.category)) state.category = categories[0] || "U10";
+
+  document.querySelector("[data-tourney-name]").textContent = tournament?.name_ja || "";
+  document.querySelector("[data-tourney-meta]").textContent = `${tournament?.dates || ""}  ·  ${tournament?.venue || ""}`;
+
+  document.querySelectorAll("[data-tournament]").forEach((button) => {
+    button.classList.toggle("is-on", button.dataset.tournament === state.tournamentId);
+  });
+  const categoryBar = document.querySelector("[data-categories]");
+  categoryBar.innerHTML = categories.map((category) => `
+    <button type="button" class="${category === state.category ? "is-on" : ""}" data-category="${category}">${category}</button>
+  `).join("");
+  document.querySelectorAll("[data-stage]").forEach((button) => {
+    button.classList.toggle("is-on", button.dataset.stage === state.stage);
+  });
+
+  const mount = document.querySelector("[data-cup-view]");
+  if (state.stage === "teams") mount.innerHTML = renderTeams(model);
+  if (state.stage === "groups") mount.innerHTML = `<div class="block-grid">${renderGroups(model)}</div>`;
+  if (state.stage === "knockout") mount.innerHTML = renderKnockout(model);
+  if (state.stage === "results") mount.innerHTML = `<div class="result-grid">${renderResults(model)}</div>`;
+}
+
+function bindCupPage(model) {
+  document.querySelector("[data-tournaments]")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-tournament]");
+    if (!button) return;
+    state.tournamentId = button.dataset.tournament;
+    renderCup(model);
+  });
+  document.querySelector("[data-categories]")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-category]");
+    if (!button) return;
+    state.category = button.dataset.category;
+    renderCup(model);
+  });
+  document.querySelector("[data-stages]")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-stage]");
+    if (!button) return;
+    state.stage = button.dataset.stage;
+    renderCup(model);
+  });
+}
+
+async function loadCup() {
+  const mount = document.querySelector("[data-cup-view]");
+  if (!mount) return;
+  mount.innerHTML = `<p class="muted">大会データを読み込んでいます。</p>`;
+  try {
+    const [tournaments, teams, groups, matches, knockout, rankings] = await Promise.all([
+      fetchSheet(SHEETS.tournaments),
+      fetchSheet(SHEETS.teams),
+      fetchSheet(SHEETS.groups),
+      fetchSheet(SHEETS.matches),
+      fetchSheet(SHEETS.knockout),
+      fetchSheet(SHEETS.rankings)
+    ]);
+    const model = {
+      tournaments,
+      dataTeams: teams,
+      teams: teamMap(teams),
+      groups,
+      matches,
+      knockout,
+      rankings
+    };
+    bindCupPage(model);
+    renderCup(model);
+  } catch (error) {
+    mount.innerHTML = `<p class="muted">大会データを読み込めませんでした。時間をおいて再度お試しください。</p>`;
+  }
+}
+
+async function loadHomeTournaments() {
+  const mount = document.querySelector("[data-home-tournaments]");
+  if (!mount) return;
+  try {
+    const tournaments = await fetchSheet(SHEETS.tournaments);
+    mount.innerHTML = tournaments.map((item) => `
+      <a class="event-card" href="cup.html">
+        <small>${escapeHtml(item.dates)}</small>
+        <h3>${escapeHtml(item.name_ja)}</h3>
+        <p>${escapeHtml(item.venue)} · ${escapeHtml(item.team_count)}チーム · ${escapeHtml(item.categories)}</p>
+      </a>
+    `).join("");
+  } catch (error) {
+    mount.innerHTML = `<p class="muted">大会情報を読み込めませんでした。</p>`;
+  }
+}
+
+loadCup();
+loadHomeTournaments();

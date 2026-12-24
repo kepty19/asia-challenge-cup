@@ -1,10 +1,10 @@
 const NAV = [
   { href: "index.html", id: "home", label: "Home" },
-  { href: "message.html", id: "message", label: "Message" },
-  { href: "vision.html", id: "vision", label: "Vision" },
   { href: "overview.html", id: "overview", label: "Overview" },
   { href: "cup.html", id: "cup", label: "Cup" },
+  { href: "message.html", id: "message", label: "Message" },
   { href: "sponsors.html", id: "sponsors", label: "Partners" },
+  { href: "vision.html", id: "vision", label: "Vision" },
   { href: "gallery.html", id: "gallery", label: "Gallery" }
 ];
 
@@ -17,15 +17,15 @@ function renderChrome() {
       <a class="brand" href="index.html">
         <img src="assets/cilie-logo.webp" alt="Cilie Sports Club">
         <span class="brand-name">
-          <strong>ASIA CHALLENGE CUP</strong>
-          <span>Cilie Sports Club Thailand</span>
+          <strong>ASIA CHAMPIONSHIP</strong>
+          <span>Cilie Sports Club</span>
         </span>
       </a>
       <nav class="nav" data-nav>
         ${NAV.map((item) => `<a href="${item.href}" class="${page === item.id ? "is-active" : ""}">${item.label}</a>`).join("")}
       </nav>
       <div class="header-cta" data-cta>
-        <a class="btn" href="sponsors.html#inquiry">Partner With Us</a>
+        <a class="btn" href="cup.html">大会情報</a>
       </div>
       <button class="menu-toggle" type="button" data-menu>Menu</button>
     `;
@@ -35,7 +35,7 @@ function renderChrome() {
       <div class="footer-grid">
         <div>
           <h4>Presented By</h4>
-          <p>Cilie Sports Club Thailand<br>Khao Kilo, Surasak, Si Racha, Chon Buri</p>
+          <p>Cilie Sports Club<br>BAY GULLS ASIA CUP in Japan<br>AMAZING THAILAND ASIA CHAMPIONSHIP 2027</p>
           <p style="margin-top:12px">JP (+66) 94-310-0724<br>TH (+66) 99-330-9090</p>
         </div>
         <div>
@@ -44,7 +44,7 @@ function renderChrome() {
         </div>
       </div>
       <div class="legal">
-        <span>© ${new Date().getFullYear()} Asia Challenge Cup / Cilie Sports Club</span>
+        <span>© ${new Date().getFullYear()} Asia Championship / Cilie Sports Club</span>
       </div>
     `;
   }
