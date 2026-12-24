@@ -2,102 +2,15 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="0; url=cup.html?tab=partners">
+  <link rel="canonical" href="cup.html?tab=partners">
   <title>協賛企業・団体 | Asia Championship 2027</title>
-  <meta name="description" content="BAY GULLS ASIA CUP in Japan と AMAZING THAILAND ASIA CHAMPIONSHIP 2027 の協賛企業・団体。">
-  <link rel="icon" href="assets/cilie-logo.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Outfit:wght@200;300;400;500&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css">
+  <script>
+    const tour = new URLSearchParams(location.search).get("tour") || "JP2027";
+    location.replace("cup.html?tour=" + encodeURIComponent(tour) + "&tab=partners");
+  </script>
 </head>
-<body data-page="sponsors">
-  <div class="grain"></div>
-  <header class="site-header" data-header></header>
-
-  <section class="page-hero">
-    <p class="en">Partners</p>
-    <h1>協賛企業・団体</h1>
-    <div class="gold-line"></div>
-    <p class="lede">両大会の開催を支える企業・団体です。</p>
-  </section>
-
-  <section class="section">
-    <p class="kicker reveal">Japan</p>
-    <h2 class="display reveal">BAY GULLS ASIA CUP in Japan</h2>
-    <div class="partner-cards reveal">
-      <article><small>Title Sponsor</small><h3>HOTEL BAY GULLS</h3></article>
-      <article><h3>stayG</h3></article>
-      <article><h3>エスペランサ熊本</h3></article>
-      <article><h3>TSUNAGE</h3></article>
-      <article><h3>株式会社モルテン</h3></article>
-      <article><h3>cocorosso</h3></article>
-      <article><h3>株式会社ユナイテッド</h3></article>
-    </div>
-    <div class="letter reveal" style="margin-top:36px">
-      <p>私たちサイレコエスペランサ熊本は、2026年7月28日に発生した熊本地震により甚大な被害を受けました。遠方のグラウンドや仮設照明を利用した練習、駐車場に人工芝を敷いて活動するなど、厳しい環境の中でも、子どもたちは懸命にサッカーを続けてきました。</p>
-      <p>今回のアジア大会への参加が、子どもたちにとって前を向くきっかけとなり、サッカーの楽しさや仲間との絆を改めて感じられる機会となることを願っています。</p>
-      <p>また、本大会では熊本地震の復興支援として、参加する子どもたちや各チームとともに、義援金を募る活動を実施いたします。国やチームの垣根を越え、サッカーファミリーの力を一つにすることで、子どもたちが笑顔でサッカーに打ち込める環境を取り戻す一助となれば幸いです。</p>
-      <p>皆様の温かいご支援とご協力を心よりお願い申し上げます。サッカーを通じて、支援の輪を広げよう。</p>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <p class="kicker reveal">Thailand</p>
-    <h2 class="display reveal">AMAZING THAILAND ASIA CHAMPIONSHIP 2027</h2>
-    <div class="partner-cards reveal">
-      <article><small>Official</small><h3>AMAZING THAILAND</h3></article>
-      <article><h3>Global Support</h3></article>
-      <article><h3>エスペランサ熊本</h3></article>
-      <article><h3>ことびあクリニック</h3></article>
-      <article><h3>Molten Thailand</h3></article>
-      <article><h3>サイパンヤーランシット校</h3></article>
-      <article><h3>365 cafe</h3></article>
-      <article><h3>cocorosso</h3></article>
-      <article><h3>NOGUCHIPINTO</h3></article>
-    </div>
-  </section>
-
-  <section class="section" id="inquiry">
-    <p class="kicker reveal">Inquiry</p>
-    <h2 class="display reveal">ご相談</h2>
-    <p class="lede reveal">協賛、取材、チーム参加など、お気軽にご連絡ください。</p>
-    <form class="form reveal" data-inquiry style="margin-top:36px">
-      <div class="form-row">
-        <div class="field">
-          <label for="name">Name</label>
-          <input id="name" name="name" required placeholder="お名前">
-        </div>
-        <div class="field">
-          <label for="company">Company</label>
-          <input id="company" name="company" placeholder="会社名・団体名">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="field">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" required placeholder="email@company.com">
-        </div>
-        <div class="field">
-          <label for="interest">Interest</label>
-          <select id="interest" name="interest">
-            <option>協賛について</option>
-            <option>取材 / メディア</option>
-            <option>チーム参加</option>
-            <option>その他</option>
-          </select>
-        </div>
-      </div>
-      <div class="field">
-        <label for="message">Message</label>
-        <textarea id="message" name="message" placeholder="ご関心の内容をご記入ください"></textarea>
-      </div>
-      <button class="btn btn-solid" type="submit">送信する</button>
-      <p class="muted" data-form-note>送信後、弊社スタッフが確認次第、連絡差し上げます。</p>
-    </form>
-  </section>
-
-  <footer class="site-footer" data-footer></footer>
-  <script src="js/site.js"></script>
+<body>
+  <p><a href="cup.html?tab=partners">協賛企業・団体へ</a></p>
 </body>
 </html>

@@ -1,15 +1,30 @@
 const NAV = [
   { href: "index.html", id: "home", label: "Home" },
-  { href: "overview.html", id: "overview", label: "Overview" },
-  { href: "cup.html", id: "cup", label: "Cup" },
-  { href: "message.html", id: "message", label: "Message" },
-  { href: "sponsors.html", id: "sponsors", label: "Partners" },
+  { href: "cup.html?tour=JP2027", id: "japan", label: "Japan" },
+  { href: "cup.html?tour=TH2027", id: "thailand", label: "Thailand" },
   { href: "vision.html", id: "vision", label: "Vision" },
   { href: "gallery.html", id: "gallery", label: "Gallery" }
 ];
 
-function renderChrome() {
+function currentTourId() {
+  if (document.body.dataset.page !== "cup") return "";
+  return new URLSearchParams(location.search).get("tour") === "TH2027" ? "TH2027" : "JP2027";
+}
+
+function currentNavId() {
   const page = document.body.dataset.page;
+  if (page !== "cup") return page;
+  return currentTourId() === "TH2027" ? "thailand" : "japan";
+}
+
+function currentTourName() {
+  return currentTourId() === "TH2027"
+    ? "AMAZING THAILAND ASIA CHAMPIONSHIP 2027"
+    : "BAY GULLS ASIA CUP in Japan";
+}
+
+function renderChrome() {
+  const page = currentNavId();
   const header = document.querySelector("[data-header]");
   const footer = document.querySelector("[data-footer]");
   if (header) {
@@ -25,7 +40,7 @@ function renderChrome() {
         ${NAV.map((item) => `<a href="${item.href}" class="${page === item.id ? "is-active" : ""}">${item.label}</a>`).join("")}
       </nav>
       <div class="header-cta" data-cta>
-        <a class="btn" href="cup.html">大会情報</a>
+        <a class="btn" href="${page === "home" ? "index.html#events" : currentTourId() ? `cup.html?tour=${currentTourId()}` : "cup.html?tour=JP2027"}">大会情報</a>
       </div>
       <button class="menu-toggle" type="button" data-menu>Menu</button>
     `;
@@ -35,7 +50,7 @@ function renderChrome() {
       <div class="footer-grid">
         <div>
           <h4>Presented By</h4>
-          <p>Cilie Sports Club<br>BAY GULLS ASIA CUP in Japan<br>AMAZING THAILAND ASIA CHAMPIONSHIP 2027</p>
+          <p>Cilie Sports Club<br>${currentTourId() ? currentTourName() : "BAY GULLS ASIA CUP in Japan<br>AMAZING THAILAND ASIA CHAMPIONSHIP 2027"}</p>
           <p style="margin-top:12px">JP (+66) 94-310-0724<br>TH (+66) 99-330-9090</p>
         </div>
         <div>

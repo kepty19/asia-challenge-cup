@@ -2,12 +2,15 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=cup.html">
-  <link rel="canonical" href="cup.html">
+  <meta http-equiv="refresh" content="0; url=cup.html?tab=data">
+  <link rel="canonical" href="cup.html?tab=data">
   <title>Cup | Asia Championship 2027</title>
-  <script>location.replace("cup.html");</script>
+  <script>
+    const tour = new URLSearchParams(location.search).get("tour") || "JP2027";
+    location.replace("cup.html?tour=" + encodeURIComponent(tour) + "&tab=data");
+  </script>
 </head>
 <body>
-  <p><a href="cup.html">Cup ページへ</a></p>
+  <p><a href="cup.html?tab=data">チームと結果へ</a></p>
 </body>
 </html>

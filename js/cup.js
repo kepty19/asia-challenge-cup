@@ -12,7 +12,22 @@ const state = {
   tournamentId: "JP2027",
   category: "U10",
   stage: "teams",
+  hubTab: "overview",
   data: null
+};
+
+const HUB_TABS = ["overview", "greeting", "partners", "data"];
+const TOURNEY_FALLBACK = {
+  JP2027: {
+    kicker: "Japan 2027",
+    name: "BAY GULLS ASIA CUP in Japan",
+    meta: "2027年1月16日–17日  ·  J-GREEN SAKAI"
+  },
+  TH2027: {
+    kicker: "Thailand 2027",
+    name: "AMAZING THAILAND ASIA CHAMPIONSHIP 2027",
+    meta: "2027年2月13日–14日  ·  Rugby School Pattaya"
+  }
 };
 
 function parseCsv(text) {
@@ -443,42 +458,90 @@ function renderResults(model) {
 }
 
 function currentTournament(model) {
-  return model.tournaments.find((item) => item.tournament_id === state.tournamentId) || model.tournaments[0];
+  return model?.tournaments.find((item) => item.tournament_id === state.tournamentId) || model?.tournaments[0];
+}
+
+function readHubState() {
+  const params = new URLSearchParams(location.search);
+  const tour = params.get("tour");
+  const tab = params.get("tab");
+  if (tour === "JP2027" || tour === "TH2027") state.tournamentId = tour;
+  if (HUB_TABS.includes(tab)) state.hubTab = tab;
+}
+
+function syncHubUrl() {
+  if (!document.querySelector("[data-hub-tabs]")) return;
+  const url = new URL(location.href);
+  url.searchParams.set("tour", state.tournamentId);
+  url.searchParams.set("tab", state.hubTab);
+  history.replaceState({}, "", url);
+}
+
+function renderHub(model) {
+  const fallback = TOURNEY_FALLBACK[state.tournamentId] || TOURNEY_FALLBACK.JP2027;
+  const tournament = currentTournament(model);
+  const nameNode = document.querySelector("[data-tourney-name]");
+  const metaNode = document.querySelector("[data-tourney-meta]");
+  const kickerNode = document.querySelector("[data-tourney-kicker]");
+  if (nameNode) nameNode.textContent = tournament?.name_ja || fallback.name;
+  if (metaNode) metaNode.textContent = tournament ? `${tournament.dates}  ·  ${tournament.venue}` : fallback.meta;
+  if (kickerNode) kickerNode.textContent = fallback.kicker;
+
+  document.title = `${tournament?.name_ja || fallback.name} | Asia Championship 2027`;
+  document.querySelectorAll("[data-hub-tab]").forEach((button) => {
+    button.classList.toggle("is-on", button.dataset.hubTab === state.hubTab);
+  });
+  document.querySelectorAll("[data-hub-panel]").forEach((panel) => {
+    panel.hidden = panel.dataset.hubPanel !== state.hubTab;
+  });
+  document.querySelectorAll("[data-tour-panel]").forEach((panel) => {
+    panel.hidden = panel.dataset.tourPanel !== state.tournamentId;
+  });
+  document.querySelectorAll("[data-nav] a").forEach((link) => {
+    const href = link.getAttribute("href") || "";
+    if (href.includes("tour=JP2027") || href.includes("tour=TH2027")) {
+      link.classList.toggle("is-active", href.includes(`tour=${state.tournamentId}`));
+    }
+  });
+  syncHubUrl();
 }
 
 function renderCup(model) {
+  renderHub(model);
   const tournament = currentTournament(model);
   const categories = String(tournament?.categories || "").split(",").map((item) => item.trim()).filter(Boolean);
   if (!categories.includes(state.category)) state.category = categories[0] || "U10";
 
-  document.querySelector("[data-tourney-name]").textContent = tournament?.name_ja || "";
-  document.querySelector("[data-tourney-meta]").textContent = `${tournament?.dates || ""}  ·  ${tournament?.venue || ""}`;
-
-  document.querySelectorAll("[data-tournament]").forEach((button) => {
-    button.classList.toggle("is-on", button.dataset.tournament === state.tournamentId);
-  });
   const categoryBar = document.querySelector("[data-categories]");
-  categoryBar.innerHTML = categories.map((category) => `
-    <button type="button" class="${category === state.category ? "is-on" : ""}" data-category="${category}">${category}</button>
-  `).join("");
+  if (categoryBar) {
+    categoryBar.innerHTML = categories.map((category) => `
+      <button type="button" class="${category === state.category ? "is-on" : ""}" data-category="${category}">${category}</button>
+    `).join("");
+  }
   document.querySelectorAll("[data-stage]").forEach((button) => {
     button.classList.toggle("is-on", button.dataset.stage === state.stage);
   });
 
   const mount = document.querySelector("[data-cup-view]");
+  if (!mount || !model) return;
   if (state.stage === "teams") mount.innerHTML = renderTeams(model);
   if (state.stage === "groups") mount.innerHTML = `<div class="block-grid">${renderGroups(model)}</div>`;
   if (state.stage === "knockout") mount.innerHTML = renderKnockout(model);
   if (state.stage === "results") mount.innerHTML = `<div class="result-grid">${renderResults(model)}</div>`;
 }
 
-function bindCupPage(model) {
-  document.querySelector("[data-tournaments]")?.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-tournament]");
+function bindHub(getModel) {
+  document.querySelector("[data-hub-tabs]")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-hub-tab]");
     if (!button) return;
-    state.tournamentId = button.dataset.tournament;
-    renderCup(model);
+    state.hubTab = button.dataset.hubTab;
+    const model = getModel();
+    if (model) renderCup(model);
+    else renderHub();
   });
+}
+
+function bindCupPage(model) {
   document.querySelector("[data-categories]")?.addEventListener("click", (event) => {
     const button = event.target.closest("[data-category]");
     if (!button) return;
@@ -515,6 +578,7 @@ async function loadCup() {
       knockout,
       rankings
     };
+    state.data = model;
     bindCupPage(model);
     renderCup(model);
   } catch (error) {
@@ -528,10 +592,11 @@ async function loadHomeTournaments() {
   try {
     const tournaments = await fetchSheet(SHEETS.tournaments);
     mount.innerHTML = tournaments.map((item) => `
-      <a class="event-card" href="cup.html">
-        <small>${escapeHtml(item.dates)}</small>
+      <a class="event-card" href="cup.html?tour=${encodeURIComponent(item.tournament_id)}">
+        <small>${escapeHtml(item.tournament_id === "TH2027" ? "Thailand" : "Japan")} · ${escapeHtml(item.dates)}</small>
         <h3>${escapeHtml(item.name_ja)}</h3>
         <p>${escapeHtml(item.venue)} · ${escapeHtml(item.team_count)}チーム · ${escapeHtml(item.categories)}</p>
+        <span>大会ページへ</span>
       </a>
     `).join("");
   } catch (error) {
@@ -539,5 +604,10 @@ async function loadHomeTournaments() {
   }
 }
 
+readHubState();
+if (document.querySelector("[data-hub-tabs]")) {
+  bindHub(() => state.data);
+  renderHub();
+}
 loadCup();
 loadHomeTournaments();

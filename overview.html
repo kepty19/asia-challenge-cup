@@ -2,80 +2,15 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="0; url=cup.html?tab=overview">
+  <link rel="canonical" href="cup.html?tab=overview">
   <title>大会概要 | Asia Championship 2027</title>
-  <meta name="description" content="BAY GULLS ASIA CUP in Japan と AMAZING THAILAND ASIA CHAMPIONSHIP 2027 の日程、会場、形式。">
-  <link rel="icon" href="assets/cilie-logo.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Outfit:wght@200;300;400;500&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css">
+  <script>
+    const tour = new URLSearchParams(location.search).get("tour") || "JP2027";
+    location.replace("cup.html?tour=" + encodeURIComponent(tour) + "&tab=overview");
+  </script>
 </head>
-<body data-page="overview">
-  <div class="grain"></div>
-  <header class="site-header" data-header></header>
-
-  <section class="page-hero">
-    <p class="en">Tournament Overview</p>
-    <h1>大会概要</h1>
-    <div class="gold-line"></div>
-    <p class="lede">2027年は、大阪とパタヤで2つの国際大会を開催します。</p>
-  </section>
-
-  <section class="section">
-    <p class="kicker reveal">Japan</p>
-    <h2 class="display reveal">BAY GULLS ASIA CUP in Japan</h2>
-    <div class="fact-cards reveal">
-      <article><small>日程</small><b>2027<br>Jan. 16, 17</b></article>
-      <article><small>会場</small><b>J-GREEN<br>SAKAI</b></article>
-      <article><small>チーム数</small><b>24<br><span>U10, U12 各12チーム</span></b></article>
-      <article class="wide"><small>参加国</small><b>3カ国　タイ・日本・オーストラリア</b></article>
-    </div>
-    <div class="format-grid reveal">
-      <article>
-        <h3>形式</h3>
-        <p><b>Day 1 - Jan. 16</b><br>リーグ戦<br>各6チームのブロック予選<br>20分1本（10分でコート交代）<br>各チーム5試合</p>
-        <p><b>Day 2 - Jan. 17</b><br>順位トーナメント戦<br>1位と2位：決勝トーナメント<br>3位と4位：中位トーナメント<br>5位と6位：下位トーナメント<br>20分ハーフ<br>各チーム2試合</p>
-      </article>
-      <article>
-        <h3>試合条件</h3>
-        <p>Day 1: 20分1本<br>Day 2: 20分ハーフ</p>
-        <p>68m × 50m<br>8人制コート</p>
-        <p>オフサイドあり<br>7試合 / チーム確定</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <p class="kicker reveal">Thailand</p>
-    <h2 class="display reveal">AMAZING THAILAND ASIA CHAMPIONSHIP 2027</h2>
-    <p class="lede reveal">Cilie Sports Club と YUKI FOOTBALL ACADEMY の共同主催。タイでの第4回大会です。</p>
-    <div class="fact-cards reveal">
-      <article><small>日程</small><b>2027<br>Feb. 13, 14</b></article>
-      <article><small>会場</small><b>Rugby School<br>Pattaya</b></article>
-      <article><small>チーム数</small><b>40<br><span>U10, U12, U15</span></b></article>
-      <article class="wide"><small>海外からの参加チーム数</small><b>10チーム　タイ・日本・インドネシア ほか</b></article>
-    </div>
-    <div class="format-grid reveal">
-      <article>
-        <h3>U10, U12</h3>
-        <p><b>Day 1 - Feb. 13</b><br>各4チームのブロック予選<br>15分ハーフ（休憩3分）<br>各チーム3試合</p>
-        <p><b>Day 2 - Feb. 14</b><br>1位と2位：決勝トーナメント<br>3位：3位リーグ<br>4位：4位リーグ<br>決勝Tは15分ハーフ、3位・4位リーグは20分1本<br>各チーム3試合</p>
-        <p>50m × 32m　7人制　オフサイドなし　6試合 / チーム確定</p>
-      </article>
-      <article>
-        <h3>U15</h3>
-        <p><b>Day 1 - Feb. 13</b><br>各4チームのブロック予選<br>40分1本<br>各チーム3試合</p>
-        <p><b>Day 2 - Feb. 14</b><br>1位と2位：決勝トーナメント<br>3位と4位：下位トーナメント<br>40分1本（20分でコート交代）<br>各チーム2試合</p>
-        <p>105m × 68m　11人制　オフサイドあり　5試合 / チーム確定</p>
-      </article>
-    </div>
-    <div style="margin-top:36px">
-      <a class="btn btn-solid" href="cup.html">参加チームと対戦表を見る</a>
-    </div>
-  </section>
-
-  <footer class="site-footer" data-footer></footer>
-  <script src="js/site.js"></script>
+<body>
+  <p><a href="cup.html?tab=overview">大会概要へ</a></p>
 </body>
 </html>
