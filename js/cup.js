@@ -95,7 +95,7 @@ function initials(name) {
 }
 
 function logoMarkup(team) {
-  const name = localizeSheetText(team?.name);
+  const name = localizeTeamField(team, "name");
   if (team?.logo_url) {
     return `<img src="${escapeHtml(team.logo_url)}" alt="${escapeHtml(name)}">`;
   }
@@ -326,7 +326,26 @@ function localizeSheetText(text) {
     出場チーム未定: { en: "Team TBA", th: "ยังไม่กำหนดทีม" },
     "ブロック抽選後に更新します。": { en: "Updated after the block draw.", th: "อัปเดตหลังจับสลากกลุ่ม" }
   };
-  return map[value]?.[lang] || value;
+  if (map[value]?.[lang]) return map[value][lang];
+  const teams = window.CILIE_TEAM_I18N || {};
+  for (const entry of Object.values(teams)) {
+    if (entry.en?.name && (value === entry.en.name || value === entry.th?.name)) return entry[lang]?.name || value;
+    if (entry.en?.message === value || entry.th?.message === value) return entry[lang]?.message || value;
+  }
+  for (const entry of Object.values(teams)) {
+    if (entry.jaName === value) return entry[lang]?.name || value;
+    if (entry.jaMessage === value) return entry[lang]?.message || value;
+  }
+  return value;
+}
+
+function localizeTeamField(team, field) {
+  const lang = window.CILIE_I18N?.getLang() || "ja";
+  const raw = team?.[field] || "";
+  if (lang === "ja") return raw;
+  const packed = window.CILIE_TEAM_I18N?.[team?.team_id];
+  if (packed?.[lang]?.[field]) return packed[lang][field];
+  return localizeSheetText(raw);
 }
 
 function localizeCountry(country) {
@@ -350,39 +369,49 @@ function localizeLabel(text) {
   const ordinal = (n) => ({ 1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 5: "5th", 6: "6th" }[n] || `${n}th`);
   if (lang === "en") {
     return value
-      .replace(/(\d)位/g, (_, n) => ordinal(n))
-      .replaceAll("準々決勝", "Quarter-final ")
-      .replaceAll("準決勝", "Semi-final ")
+      .replaceAll("中位優勝", "Middle tournament champion")
+      .replaceAll("下位優勝", "Lower tournament champion")
+      .replaceAll("3位リーグ1位", "3rd-place league winner")
+      .replaceAll("4位リーグ1位", "4th-place league winner")
       .replaceAll("決勝トーナメント", "Championship ")
       .replaceAll("中位トーナメント", "Middle tournament ")
       .replaceAll("下位トーナメント", "Lower tournament ")
       .replaceAll("3位リーグ", "3rd-place league ")
       .replaceAll("4位リーグ", "4th-place league ")
+      .replaceAll("準々決勝", "Quarter-final ")
+      .replaceAll("準決勝", "Semi-final ")
+      .replaceAll("準優勝", "runner-up")
+      .replaceAll("優勝", "champion")
+      .replaceAll("決勝", "Final")
+      .replaceAll("リーグ", " league ")
       .replaceAll("勝者", "winner")
       .replaceAll("敗者", "loser")
-      .replaceAll("優勝", "champion")
-      .replaceAll("準優勝", "runner-up")
-      .replaceAll("決勝", "Final")
       .replaceAll("決定", " playoff")
+      .replace(/(\d)位/g, (_, n) => ordinal(n))
       .replace(/(\d)(winner|loser)/g, "$1 $2")
       .replace(/\s+/g, " ")
       .trim();
   }
   return value
-    .replace(/(\d)位/g, "อันดับ $1")
-    .replaceAll("準々決勝", "รอบก่อนรองชนะเลิศ ")
-    .replaceAll("準決勝", "รอบรองชนะเลิศ ")
+    .replaceAll("中位優勝", "แชมป์รอบกลาง")
+    .replaceAll("下位優勝", "แชมป์รอบล่าง")
+    .replaceAll("3位リーグ1位", "อันดับ 1 ลีกอันดับ 3")
+    .replaceAll("4位リーグ1位", "อันดับ 1 ลีกอันดับ 4")
     .replaceAll("決勝トーナメント", "รอบชิงชนะเลิศ ")
     .replaceAll("中位トーナメント", "รอบกลาง ")
     .replaceAll("下位トーナメント", "รอบล่าง ")
     .replaceAll("3位リーグ", "ลีกอันดับ 3 ")
     .replaceAll("4位リーグ", "ลีกอันดับ 4 ")
+    .replaceAll("準々決勝", "รอบก่อนรองชนะเลิศ ")
+    .replaceAll("準決勝", "รอบรองชนะเลิศ ")
+    .replaceAll("準優勝", "รองแชมป์")
+    .replaceAll("優勝", "แชมป์")
+    .replaceAll("決勝", "ชิงชนะเลิศ")
+    .replaceAll("リーグ", "ลีก")
     .replaceAll("勝者", "ผู้ชนะ")
     .replaceAll("敗者", "ผู้แพ้")
-    .replaceAll("優勝", "แชมป์")
-    .replaceAll("準優勝", "รองแชมป์")
-    .replaceAll("決勝", "ชิงชนะเลิศ")
     .replaceAll("決定", " ชิงอันดับ")
+    .replace(/(\d)位/g, "อันดับ $1")
     .replace(/(\d)(ผู้ชนะ|ผู้แพ้)/g, "$1 $2")
     .replace(/\s+/g, " ")
     .trim();
@@ -390,7 +419,7 @@ function localizeLabel(text) {
 
 function displaySide(side) {
   if (side.team) {
-    return `<span class="side-team">${logoMarkup(side.team)}<b>${escapeHtml(localizeSheetText(side.team.name))}</b></span><small>${escapeHtml(localizeLabel(side.source))}</small>`;
+    return `<span class="side-team">${logoMarkup(side.team)}<b>${escapeHtml(localizeTeamField(side.team, "name"))}</b></span><small>${escapeHtml(localizeLabel(side.source))}</small>`;
   }
   return `<span class="side-source">${escapeHtml(localizeLabel(side.source) || tx("data.tbd", "未定"))}</span>`;
 }
@@ -412,10 +441,10 @@ function renderTeams(model) {
         <div class="team-logo">${logoMarkup(team)}</div>
         <div>
           <p class="team-country">${escapeHtml(localizeCountry(team.country))}</p>
-          <h3>${escapeHtml(localizeSheetText(team.name))}</h3>
+          <h3>${escapeHtml(localizeTeamField(team, "name"))}</h3>
         </div>
       </header>
-      <p>${escapeHtml(localizeSheetText(team.message) || tx("data.messageTbd", "メッセージは準備中です。"))}</p>
+      <p>${escapeHtml(localizeTeamField(team, "message") || tx("data.messageTbd", "メッセージは準備中です。"))}</p>
       <footer>${escapeHtml(team.category)} · ${escapeHtml(blockLabel(team.block))} ${escapeHtml(team.slot)}</footer>
     </article>
   `).join("")}</div>`;
@@ -440,7 +469,7 @@ function renderGroups(model) {
             ${group.rows.map((row) => `
               <tr>
                 <td>${row.rank || ""}</td>
-                <td class="club-cell"><span class="mini-logo">${logoMarkup(row.team)}</span>${escapeHtml(localizeSheetText(row.team?.name) || tx("data.tbd", "未定"))}</td>
+                <td class="club-cell"><span class="mini-logo">${logoMarkup(row.team)}</span>${escapeHtml(localizeTeamField(row.team, "name") || tx("data.tbd", "未定"))}</td>
                 <td>${statText(row, "played")}</td>
                 <td>${statText(row, "won")}</td>
                 <td>${statText(row, "drawn")}</td>
@@ -461,9 +490,9 @@ function renderGroups(model) {
           const hs = scoreOf(match.home_score);
           const as = scoreOf(match.away_score);
           return `<div class="fixture">
-            <span>${escapeHtml(localizeSheetText(home?.name) || match.home_team_id)}</span>
+            <span>${escapeHtml(localizeTeamField(home, "name") || match.home_team_id)}</span>
             <b>${hs == null && as == null ? "—" : `${scoreText(hs)} - ${scoreText(as)}`}</b>
-            <span>${escapeHtml(localizeSheetText(away?.name) || match.away_team_id)}</span>
+            <span>${escapeHtml(localizeTeamField(away, "name") || match.away_team_id)}</span>
           </div>`;
         }).join("")}
       </div>
@@ -507,7 +536,7 @@ function renderResults(model) {
             <b>${escapeHtml(row.rank)}</b>
             <div>
               <strong>${escapeHtml(localizeLabel(row.label))}</strong>
-              <span>${escapeHtml(localizeSheetText(team?.name) || localizeLabel(row.source))}</span>
+              <span>${escapeHtml(localizeTeamField(team, "name") || localizeLabel(row.source))}</span>
             </div>
           </li>`;
         }).join("")}
@@ -525,7 +554,7 @@ function renderResults(model) {
                 ${(group.complete ? rankRows(group.rows) : group.rows).map((row) => `
                   <tr>
                     <td>${row.rank || ""}</td>
-                    <td>${escapeHtml(localizeSheetText(row.team?.name) || tx("data.tbd", "未定"))}</td>
+                    <td>${escapeHtml(localizeTeamField(row.team, "name") || tx("data.tbd", "未定"))}</td>
                     <td>${statText(row, "pts")}</td>
                     <td>${statText(row, "gd")}</td>
                   </tr>
@@ -573,7 +602,12 @@ function renderHub(model) {
       ? (tournament ? `${tournament.dates}  ·  ${tournament.venue}` : fallback.meta)
       : tx(state.tournamentId === "TH2027" ? "cup.meta.th" : "cup.meta.jp", fallback.meta);
   }
-  if (kickerNode) kickerNode.textContent = fallback.kicker;
+  if (kickerNode) {
+    kickerNode.textContent = tx(
+      state.tournamentId === "TH2027" ? "cup.kicker.th" : "cup.kicker.jp",
+      fallback.kicker
+    );
+  }
 
   document.title = `${tournament?.name_ja || fallback.name} | Asia Championship 2027`;
   document.querySelectorAll("[data-hub-tab]").forEach((button) => {

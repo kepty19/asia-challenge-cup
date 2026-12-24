@@ -22,6 +22,10 @@ function currentNavId() {
   return currentTourId() === "TH2027" ? "thailand" : "japan";
 }
 
+function navLabel(item) {
+  return i18n()?.t(`chrome.nav.${item.id}`, item.label) || item.label;
+}
+
 function currentTourName() {
   return currentTourId() === "TH2027"
     ? "AMAZING THAILAND ASIA CHAMPIONSHIP 2027"
@@ -44,7 +48,7 @@ function renderChrome() {
         </span>
       </a>
       <nav class="nav" data-nav>
-        ${NAV.map((item) => `<a href="${item.href}" class="${page === item.id ? "is-active" : ""}">${item.label}</a>`).join("")}
+        ${NAV.map((item) => `<a href="${item.href}" class="${page === item.id ? "is-active" : ""}">${navLabel(item)}</a>`).join("")}
       </nav>
       <button class="menu-toggle" type="button" data-menu>${menuLabel}</button>
       <div class="lang-switch" data-lang-switch>
@@ -69,7 +73,7 @@ function renderChrome() {
         </div>
         <div>
           <h4>${i18n()?.t("chrome.navigate", "Navigate") || "Navigate"}</h4>
-          <p class="footer-nav">${NAV.map((item) => `<a href="${item.href}">${item.label}</a>`).join("")}</p>
+          <p class="footer-nav">${NAV.map((item) => `<a href="${item.href}">${navLabel(item)}</a>`).join("")}</p>
         </div>
       </div>
       <div class="legal">

@@ -1186,7 +1186,11 @@ body[data-page="cup"] { scroll-padding-top: 168px; }
 }
 .hub-panel .letter { margin-left: 0; margin-right: 0; }
 .greeting-split, .greeting-letter { margin-top: 48px; }
-.partner-greeting { margin-bottom: 40px; }
+.partner-greeting {
+  margin-bottom: 0;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--line);
+}
 .partner-letter { margin-top: 36px; }
 .inquiry-block { margin-top: 56px; }
 .inquiry-block .form { margin-top: 28px; }
@@ -1258,7 +1262,7 @@ th:nth-child(2), td:nth-child(2) { text-align: left; white-space: normal; }
 .rank-list b { font-family: var(--serif); font-size: 28px; width: 36px; }
 .rank-list span { display: block; color: var(--muted); }
 .points-block { margin-top: 18px; }
-.partner-cards { grid-template-columns: repeat(3, 1fr); margin-top: 24px; }
+.partner-cards { grid-template-columns: repeat(3, 1fr); margin-top: 36px; }
 .partner-cards article { padding: 22px; min-height: 110px; }
 .note { margin-top: 28px; color: var(--muted); }
 .note a { text-decoration: underline; }
@@ -1720,6 +1724,11 @@ table { font-size: 13px; letter-spacing: 0; }
   .letter, .hub-panel .letter { font-size: 16px; }
   .page-hero h1 { font-size: clamp(32px, 9vw, 48px); }
   .gallery-feature img, .gallery-feature-film { height: 240px; min-height: 240px; }
+  .sign b {
+    font-size: 20px;
+    letter-spacing: .04em;
+    line-height: 1.45;
+  }
 }
 
 html[lang="en"] body {
