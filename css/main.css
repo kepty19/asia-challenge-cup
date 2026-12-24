@@ -934,7 +934,7 @@ h2.display span { color: var(--rose); font-style: italic; font-family: var(--ser
   width: 100%;
   height: min(62vw, 560px);
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center 70%;
   filter: saturate(.92);
   transition: 1.2s ease;
 }
