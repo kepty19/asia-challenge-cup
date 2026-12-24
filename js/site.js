@@ -51,11 +51,11 @@ function renderChrome() {
         <div>
           <h4>Presented By</h4>
           <p>Cilie Sports Club<br>${currentTourId() ? currentTourName() : "BAY GULLS ASIA CUP in Japan<br>AMAZING THAILAND ASIA CHAMPIONSHIP 2027"}</p>
-          <p style="margin-top:12px">JP (+66) 94-310-0724<br>TH (+66) 99-330-9090</p>
+          <p class="footer-contact">JP (+66) 94-310-0724<br>TH (+66) 99-330-9090</p>
         </div>
         <div>
           <h4>Navigate</h4>
-          <p>${NAV.map((item) => `<a href="${item.href}">${item.label}</a>`).join("<br>")}</p>
+          <p class="footer-nav">${NAV.map((item) => `<a href="${item.href}">${item.label}</a>`).join("")}</p>
         </div>
       </div>
       <div class="legal">
