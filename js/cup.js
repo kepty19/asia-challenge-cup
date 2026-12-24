@@ -95,10 +95,11 @@ function initials(name) {
 }
 
 function logoMarkup(team) {
+  const name = localizeSheetText(team?.name);
   if (team?.logo_url) {
-    return `<img src="${escapeHtml(team.logo_url)}" alt="${escapeHtml(team.name)}">`;
+    return `<img src="${escapeHtml(team.logo_url)}" alt="${escapeHtml(name)}">`;
   }
-  return `<span>${escapeHtml(initials(team?.name))}</span>`;
+  return `<span>${escapeHtml(initials(name))}</span>`;
 }
 
 function escapeHtml(value) {
@@ -305,11 +306,93 @@ function knockoutResults(model, tournamentId, category, standings) {
   return { matches: view, resolved };
 }
 
+function tx(key, fallback) {
+  return window.CILIE_I18N?.t(key, fallback) || fallback;
+}
+
+function blockLabel(block) {
+  const lang = window.CILIE_I18N?.getLang() || "ja";
+  if (lang === "en") return `Block ${block}`;
+  if (lang === "th") return `กลุ่ม ${block}`;
+  return `${block}ブロック`;
+}
+
+function localizeSheetText(text) {
+  const value = String(text || "");
+  const lang = window.CILIE_I18N?.getLang() || "ja";
+  if (lang === "ja") return value;
+  const map = {
+    出場: { en: "Entry", th: "เข้าร่วม" },
+    出場チーム未定: { en: "Team TBA", th: "ยังไม่กำหนดทีม" },
+    "ブロック抽選後に更新します。": { en: "Updated after the block draw.", th: "อัปเดตหลังจับสลากกลุ่ม" }
+  };
+  return map[value]?.[lang] || value;
+}
+
+function localizeCountry(country) {
+  const value = String(country || "").trim();
+  if (!value) return tx("data.countryTbd", "国未定");
+  const lang = window.CILIE_I18N?.getLang() || "ja";
+  if (lang === "ja") return value;
+  const map = {
+    日本: { en: "Japan", th: "ญี่ปุ่น" },
+    タイ: { en: "Thailand", th: "ไทย" },
+    オーストラリア: { en: "Australia", th: "ออสเตรเลีย" },
+    インドネシア: { en: "Indonesia", th: "อินโดนีเซีย" }
+  };
+  return map[value]?.[lang] || value;
+}
+
+function localizeLabel(text) {
+  const lang = window.CILIE_I18N?.getLang() || "ja";
+  const value = String(text || "");
+  if (lang === "ja") return value;
+  const ordinal = (n) => ({ 1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 5: "5th", 6: "6th" }[n] || `${n}th`);
+  if (lang === "en") {
+    return value
+      .replace(/(\d)位/g, (_, n) => ordinal(n))
+      .replaceAll("準々決勝", "Quarter-final ")
+      .replaceAll("準決勝", "Semi-final ")
+      .replaceAll("決勝トーナメント", "Championship ")
+      .replaceAll("中位トーナメント", "Middle tournament ")
+      .replaceAll("下位トーナメント", "Lower tournament ")
+      .replaceAll("3位リーグ", "3rd-place league ")
+      .replaceAll("4位リーグ", "4th-place league ")
+      .replaceAll("勝者", "winner")
+      .replaceAll("敗者", "loser")
+      .replaceAll("優勝", "champion")
+      .replaceAll("準優勝", "runner-up")
+      .replaceAll("決勝", "Final")
+      .replaceAll("決定", " playoff")
+      .replace(/(\d)(winner|loser)/g, "$1 $2")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  return value
+    .replace(/(\d)位/g, "อันดับ $1")
+    .replaceAll("準々決勝", "รอบก่อนรองชนะเลิศ ")
+    .replaceAll("準決勝", "รอบรองชนะเลิศ ")
+    .replaceAll("決勝トーナメント", "รอบชิงชนะเลิศ ")
+    .replaceAll("中位トーナメント", "รอบกลาง ")
+    .replaceAll("下位トーナメント", "รอบล่าง ")
+    .replaceAll("3位リーグ", "ลีกอันดับ 3 ")
+    .replaceAll("4位リーグ", "ลีกอันดับ 4 ")
+    .replaceAll("勝者", "ผู้ชนะ")
+    .replaceAll("敗者", "ผู้แพ้")
+    .replaceAll("優勝", "แชมป์")
+    .replaceAll("準優勝", "รองแชมป์")
+    .replaceAll("決勝", "ชิงชนะเลิศ")
+    .replaceAll("決定", " ชิงอันดับ")
+    .replace(/(\d)(ผู้ชนะ|ผู้แพ้)/g, "$1 $2")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function displaySide(side) {
   if (side.team) {
-    return `<span class="side-team">${logoMarkup(side.team)}<b>${escapeHtml(side.team.name)}</b></span><small>${escapeHtml(side.source)}</small>`;
+    return `<span class="side-team">${logoMarkup(side.team)}<b>${escapeHtml(localizeSheetText(side.team.name))}</b></span><small>${escapeHtml(localizeLabel(side.source))}</small>`;
   }
-  return `<span class="side-source">${escapeHtml(side.source || "未定")}</span>`;
+  return `<span class="side-source">${escapeHtml(localizeLabel(side.source) || tx("data.tbd", "未定"))}</span>`;
 }
 
 function scoreText(value) {
@@ -322,18 +405,18 @@ function statText(row, key) {
 
 function renderTeams(model) {
   const teams = categoryTeams(model, state.tournamentId, state.category);
-  if (!teams.length) return `<p class="muted">参加チームは準備中です。</p>`;
+  if (!teams.length) return `<p class="muted">${tx("data.teamsEmpty", "参加チームは準備中です。")}</p>`;
   return `<div class="team-grid">${teams.map((team) => `
     <article class="team-card">
       <header>
         <div class="team-logo">${logoMarkup(team)}</div>
         <div>
-          <p class="team-country">${escapeHtml(team.country || "国未定")}</p>
-          <h3>${escapeHtml(team.name)}</h3>
+          <p class="team-country">${escapeHtml(localizeCountry(team.country))}</p>
+          <h3>${escapeHtml(localizeSheetText(team.name))}</h3>
         </div>
       </header>
-      <p>${escapeHtml(team.message || "メッセージは準備中です。")}</p>
-      <footer>${escapeHtml(team.category)} · ${escapeHtml(team.block)}ブロック ${escapeHtml(team.slot)}</footer>
+      <p>${escapeHtml(localizeSheetText(team.message) || tx("data.messageTbd", "メッセージは準備中です。"))}</p>
+      <footer>${escapeHtml(team.category)} · ${escapeHtml(blockLabel(team.block))} ${escapeHtml(team.slot)}</footer>
     </article>
   `).join("")}</div>`;
 }
@@ -344,20 +427,20 @@ function renderGroups(model) {
     <article class="block-card">
       <header>
         <p class="kicker">${escapeHtml(state.category)}</p>
-        <h3>${escapeHtml(group.block)}ブロック</h3>
+        <h3>${escapeHtml(blockLabel(group.block))}</h3>
       </header>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>順位</th><th>クラブ</th><th>試</th><th>勝</th><th>分</th><th>負</th><th>得</th><th>失</th><th>差</th><th>勝点</th>
+              <th>${tx("data.rank", "順位")}</th><th>${tx("data.club", "クラブ")}</th><th>${tx("data.p", "試")}</th><th>${tx("data.w", "勝")}</th><th>${tx("data.d", "分")}</th><th>${tx("data.l", "負")}</th><th>${tx("data.gf", "得")}</th><th>${tx("data.ga", "失")}</th><th>${tx("data.gd", "差")}</th><th>${tx("data.pts", "勝点")}</th>
             </tr>
           </thead>
           <tbody>
             ${group.rows.map((row) => `
               <tr>
                 <td>${row.rank || ""}</td>
-                <td class="club-cell"><span class="mini-logo">${logoMarkup(row.team)}</span>${escapeHtml(row.team?.name || "未定")}</td>
+                <td class="club-cell"><span class="mini-logo">${logoMarkup(row.team)}</span>${escapeHtml(localizeSheetText(row.team?.name) || tx("data.tbd", "未定"))}</td>
                 <td>${statText(row, "played")}</td>
                 <td>${statText(row, "won")}</td>
                 <td>${statText(row, "drawn")}</td>
@@ -378,9 +461,9 @@ function renderGroups(model) {
           const hs = scoreOf(match.home_score);
           const as = scoreOf(match.away_score);
           return `<div class="fixture">
-            <span>${escapeHtml(home?.name || match.home_team_id)}</span>
+            <span>${escapeHtml(localizeSheetText(home?.name) || match.home_team_id)}</span>
             <b>${hs == null && as == null ? "—" : `${scoreText(hs)} - ${scoreText(as)}`}</b>
-            <span>${escapeHtml(away?.name || match.away_team_id)}</span>
+            <span>${escapeHtml(localizeSheetText(away?.name) || match.away_team_id)}</span>
           </div>`;
         }).join("")}
       </div>
@@ -394,11 +477,11 @@ function renderKnockout(model) {
   const brackets = [...new Set(matches.map((match) => match.bracket))];
   return brackets.map((bracket) => `
     <section class="bracket-block">
-      <h3>${escapeHtml(bracket)}</h3>
+      <h3>${escapeHtml(localizeLabel(bracket))}</h3>
       <div class="bracket-grid">
         ${matches.filter((match) => match.bracket === bracket).map((match) => `
           <article class="bracket-match">
-            <p class="kicker">${escapeHtml(match.round)}</p>
+            <p class="kicker">${escapeHtml(localizeLabel(match.round))}</p>
             <div class="bracket-side">${displaySide(match.home)}<b>${scoreText(match.homeScore)}</b></div>
             <div class="bracket-side">${displaySide(match.away)}<b>${scoreText(match.awayScore)}</b></div>
           </article>
@@ -415,7 +498,7 @@ function renderResults(model) {
   const pointsReady = standings.some((group) => group.rows.some((row) => row.hasScore));
   return `
     <section class="result-panel">
-      <h3>最終順位</h3>
+      <h3>${tx("data.finalRank", "最終順位")}</h3>
       <ol class="rank-list">
         ${rankingRows.map((row) => {
           const resolved = knockout.resolved.get(row.source);
@@ -423,26 +506,26 @@ function renderResults(model) {
           return `<li>
             <b>${escapeHtml(row.rank)}</b>
             <div>
-              <strong>${escapeHtml(row.label)}</strong>
-              <span>${escapeHtml(team?.name || row.source)}</span>
+              <strong>${escapeHtml(localizeLabel(row.label))}</strong>
+              <span>${escapeHtml(localizeSheetText(team?.name) || localizeLabel(row.source))}</span>
             </div>
           </li>`;
         }).join("")}
       </ol>
     </section>
     <section class="result-panel">
-      <h3>予選勝ち点</h3>
+      <h3>${tx("data.groupPts", "予選勝ち点")}</h3>
       ${standings.map((group) => `
         <div class="points-block">
-          <h4>${escapeHtml(group.block)}ブロック</h4>
+          <h4>${escapeHtml(blockLabel(group.block))}</h4>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>順位</th><th>クラブ</th><th>勝点</th><th>得失</th></tr></thead>
+              <thead><tr><th>${tx("data.rank", "順位")}</th><th>${tx("data.club", "クラブ")}</th><th>${tx("data.pts", "勝点")}</th><th>${tx("data.gd", "得失")}</th></tr></thead>
               <tbody>
                 ${(group.complete ? rankRows(group.rows) : group.rows).map((row) => `
                   <tr>
                     <td>${row.rank || ""}</td>
-                    <td>${escapeHtml(row.team?.name || "未定")}</td>
+                    <td>${escapeHtml(localizeSheetText(row.team?.name) || tx("data.tbd", "未定"))}</td>
                     <td>${statText(row, "pts")}</td>
                     <td>${statText(row, "gd")}</td>
                   </tr>
@@ -452,7 +535,7 @@ function renderResults(model) {
           </div>
         </div>
       `).join("")}
-      ${pointsReady ? "" : `<p class="muted">予選のスコアが入ると、勝ち点と順位をここに集計します。</p>`}
+      ${pointsReady ? "" : `<p class="muted">${tx("data.pointsWait", "予選のスコアが入ると、勝ち点と順位をここに集計します。")}</p>`}
     </section>
   `;
 }
@@ -484,7 +567,12 @@ function renderHub(model) {
   const metaNode = document.querySelector("[data-tourney-meta]");
   const kickerNode = document.querySelector("[data-tourney-kicker]");
   if (nameNode) nameNode.textContent = tournament?.name_ja || fallback.name;
-  if (metaNode) metaNode.textContent = tournament ? `${tournament.dates}  ·  ${tournament.venue}` : fallback.meta;
+  if (metaNode) {
+    const lang = window.CILIE_I18N?.getLang() || "ja";
+    metaNode.textContent = lang === "ja"
+      ? (tournament ? `${tournament.dates}  ·  ${tournament.venue}` : fallback.meta)
+      : tx(state.tournamentId === "TH2027" ? "cup.meta.th" : "cup.meta.jp", fallback.meta);
+  }
   if (kickerNode) kickerNode.textContent = fallback.kicker;
 
   document.title = `${tournament?.name_ja || fallback.name} | Asia Championship 2027`;
@@ -559,7 +647,7 @@ function bindCupPage(model) {
 async function loadCup() {
   const mount = document.querySelector("[data-cup-view]");
   if (!mount) return;
-  mount.innerHTML = `<p class="muted">大会データを読み込んでいます。</p>`;
+  mount.innerHTML = `<p class="muted">${tx("data.loading", "大会データを読み込んでいます。")}</p>`;
   try {
     const [tournaments, teams, groups, matches, knockout, rankings] = await Promise.all([
       fetchSheet(SHEETS.tournaments),
@@ -582,7 +670,7 @@ async function loadCup() {
     bindCupPage(model);
     renderCup(model);
   } catch (error) {
-    mount.innerHTML = `<p class="muted">大会データを読み込めませんでした。時間をおいて再度お試しください。</p>`;
+    mount.innerHTML = `<p class="muted">${tx("data.error", "大会データを読み込めませんでした。時間をおいて再度お試しください。")}</p>`;
   }
 }
 
@@ -593,14 +681,14 @@ async function loadHomeTournaments() {
     const tournaments = await fetchSheet(SHEETS.tournaments);
     mount.innerHTML = tournaments.map((item) => `
       <a class="event-card" href="cup.html?tour=${encodeURIComponent(item.tournament_id)}">
-        <small>${escapeHtml(item.tournament_id === "TH2027" ? "Thailand" : "Japan")} · ${escapeHtml(item.dates)}</small>
+        <small>${escapeHtml(tx(item.tournament_id === "TH2027" ? "home.th.meta" : "home.jp.meta", `${item.tournament_id === "TH2027" ? "Thailand" : "Japan"} · ${item.dates}`))}</small>
         <h3>${escapeHtml(item.name_ja)}</h3>
-        <p>${escapeHtml(item.venue)} · ${escapeHtml(item.team_count)}チーム · ${escapeHtml(item.categories)}</p>
-        <span>大会ページへ</span>
+        <p>${escapeHtml(tx(item.tournament_id === "TH2027" ? "home.th.detail" : "home.jp.detail", `${item.venue} · ${item.team_count}チーム · ${item.categories}`))}</p>
+        <span>${tx("home.cta", "大会ページへ")}</span>
       </a>
     `).join("");
   } catch (error) {
-    mount.innerHTML = `<p class="muted">大会情報を読み込めませんでした。</p>`;
+    mount.innerHTML = `<p class="muted">${tx("home.loadError", "大会情報を読み込めませんでした。")}</p>`;
   }
 }
 
@@ -611,3 +699,9 @@ if (document.querySelector("[data-hub-tabs]")) {
 }
 loadCup();
 loadHomeTournaments();
+window.addEventListener("cilie:lang", () => {
+  if (state.data) renderCup(state.data);
+  else if (document.querySelector("[data-hub-tabs]")) renderHub();
+  if (document.querySelector("[data-home-tournaments]")) loadHomeTournaments();
+  window.CILIE_I18N?.applyI18n();
+});

@@ -157,9 +157,53 @@ body[data-page="home"] .site-header:not(.is-scrolled) .btn {
   height: 1px;
   background: var(--gold);
 }
-.header-cta {
+.header-cta,
+.lang-switch {
   min-width: 180px;
   text-align: right;
+  position: relative;
+}
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 108px;
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+  padding: 12px 16px;
+  font-family: var(--ui);
+  font-size: 11px;
+  letter-spacing: .16em;
+}
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 148px;
+  padding: 8px;
+  background: #fbf7f0;
+  border: 1px solid var(--line);
+  box-shadow: 0 16px 32px rgba(28, 20, 14, .08);
+  z-index: 95;
+}
+.lang-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  font-family: var(--ui);
+  font-size: 13px;
+  letter-spacing: .08em;
+  color: var(--ink);
+}
+.lang-menu button.is-on,
+.lang-menu button:hover {
+  background: rgba(92, 64, 51, .08);
+  color: var(--wine);
+}
+body[data-page="home"] .site-header:not(.is-scrolled) .lang-btn {
+  color: var(--on-photo);
+  border-color: rgba(243, 224, 181, .7);
 }
 .btn {
   display: inline-flex;
@@ -878,6 +922,45 @@ h2.display span { color: var(--rose); font-style: italic; font-family: var(--ser
   grid-auto-rows: 240px;
   gap: 12px;
 }
+.gallery-feature,
+.gallery-feature-film {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin-top: 28px;
+}
+.gallery-feature img {
+  width: 100%;
+  height: min(62vw, 560px);
+  object-fit: cover;
+  object-position: center 18%;
+  filter: saturate(.92);
+  transition: 1.2s ease;
+}
+.gallery-feature:hover img,
+.gallery-feature-film:hover {
+  transform: none;
+}
+.gallery-feature:hover img { transform: scale(1.04); }
+.gallery-feature-cta {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  font-family: var(--ui);
+  font-size: 11px;
+  letter-spacing: .18em;
+  color: #f8f1e7;
+}
+.gallery-feature-film {
+  min-height: 420px;
+}
+.gallery-feature-film .gallery-feature-cta {
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+}
+.section-follow { padding-top: 0; }
 .shot {
   position: relative;
   overflow: hidden;
@@ -1210,6 +1293,12 @@ body[data-page="message"] .letter { margin-left: 0; margin-right: 0; }
     font-size: 11px;
     color: var(--gold);
   }
+  .lang-switch {
+    order: 3;
+    min-width: 0;
+    display: block;
+  }
+  .lang-btn { min-width: 0; padding: 8px 10px; letter-spacing: .08em; }
   .site-header.is-menu-open .menu-toggle { color: var(--wine); }
   .site-header.is-menu-open,
   body:not([data-page="home"]) .site-header.is-menu-open,
@@ -1222,7 +1311,7 @@ body[data-page="message"] .letter { margin-left: 0; margin-right: 0; }
     display: flex;
     flex-direction: column;
     position: static;
-    order: 3;
+    order: 4;
     width: 100%;
     flex-basis: 100%;
     background: #f4efe6;
@@ -1230,6 +1319,7 @@ body[data-page="message"] .letter { margin-left: 0; margin-right: 0; }
     gap: 16px;
     border-bottom: 0;
   }
+  .nav.is-open { order: 4; }
   .nav.is-open a,
   .nav.is-open a:hover,
   .nav.is-open a.is-active,
@@ -1629,4 +1719,30 @@ table { font-size: 13px; letter-spacing: 0; }
   .format-panel, .spec-grid article { padding: 22px 18px; }
   .letter, .hub-panel .letter { font-size: 16px; }
   .page-hero h1 { font-size: clamp(32px, 9vw, 48px); }
+  .gallery-feature img, .gallery-feature-film { height: 240px; min-height: 240px; }
+}
+
+html[lang="en"] body {
+  font-family: Outfit, "Hiragino Sans", sans-serif;
+  letter-spacing: .01em;
+}
+html[lang="en"] h1,
+html[lang="en"] h2.display,
+html[lang="en"] .hero-lead,
+html[lang="en"] .letter,
+html[lang="en"] .lede {
+  font-family: "Cormorant Garamond", "Zen Old Mincho", serif;
+}
+html[lang="th"] {
+  --jp: "Noto Serif Thai", "Zen Old Mincho", serif;
+  --serif: "Noto Serif Thai", "Cormorant Garamond", serif;
+}
+html[lang="th"] body,
+html[lang="th"] h1,
+html[lang="th"] h2.display,
+html[lang="th"] .letter,
+html[lang="th"] .lede,
+html[lang="th"] .hero-lead {
+  font-family: "Noto Serif Thai", "Zen Old Mincho", serif;
+  letter-spacing: 0;
 }

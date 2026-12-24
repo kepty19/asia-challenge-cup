@@ -8,10 +8,10 @@
   <link rel="icon" href="assets/cilie-logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Outfit:wght@200;300;400;500&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Noto+Serif+Thai:wght@400;500;600;700&family=Outfit:wght@200;300;400;500&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
 </head>
-<body data-page="home">
+<body data-page="home" data-title-key="title.home" data-desc-key="desc.home">
   <div class="grain"></div>
   <div class="preloader" data-preloader>
     <div class="preloader-inner">
@@ -27,32 +27,33 @@
     <div class="hero-content">
       <p class="eyebrow">2027 · Japan / Thailand</p>
       <h1>Asia<br><em>Championship</em></h1>
-      <p class="hero-lead">サッカーを通じた国際交流と、子どもたちの成長のための大会。</p>
+      <p class="hero-lead" data-i18n="home.lead">サッカーを通じた国際交流と、子どもたちの成長のための大会。</p>
     </div>
   </section>
 
   <section class="section home-events" id="events">
     <div class="home-events-head">
       <p class="kicker">2027 Tournaments</p>
-      <h2 class="display">ふたつの舞台</h2>
+      <h2 class="display" data-i18n="home.stage">ふたつの舞台</h2>
     </div>
     <div class="event-grid" data-home-tournaments>
       <a class="event-card" href="cup.html?tour=JP2027">
-        <small>Japan · 2027年1月16日–17日</small>
+        <small data-i18n="home.jp.meta">Japan · 2027年1月16日–17日</small>
         <h3>BAY GULLS ASIA CUP in Japan</h3>
-        <p>J-GREEN SAKAI · 24チーム · U10, U12</p>
-        <span>大会ページへ</span>
+        <p data-i18n="home.jp.detail">J-GREEN SAKAI · 24チーム · U10, U12</p>
+        <span data-i18n="home.cta">大会ページへ</span>
       </a>
       <a class="event-card" href="cup.html?tour=TH2027">
-        <small>Thailand · 2027年2月13日–14日</small>
+        <small data-i18n="home.th.meta">Thailand · 2027年2月13日–14日</small>
         <h3>AMAZING THAILAND ASIA CHAMPIONSHIP 2027</h3>
-        <p>Rugby School Pattaya · 40チーム · U10, U12, U15</p>
-        <span>大会ページへ</span>
+        <p data-i18n="home.th.detail">Rugby School Pattaya · 40チーム · U10, U12, U15</p>
+        <span data-i18n="home.cta">大会ページへ</span>
       </a>
     </div>
   </section>
 
   <footer class="site-footer" data-footer></footer>
+  <script src="js/i18n.js"></script>
   <script src="js/site.js"></script>
   <script src="js/cup.js"></script>
 </body>

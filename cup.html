@@ -8,10 +8,10 @@
   <link rel="icon" href="assets/cilie-logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Outfit:wght@200;300;400;500&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Noto+Serif+Thai:wght@400;500;600;700&family=Outfit:wght@200;300;400;500&family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
 </head>
-<body data-page="cup">
+<body data-page="cup" data-title-key="title.cup" data-desc-key="desc.cup">
   <div class="grain"></div>
   <header class="site-header" data-header></header>
 
@@ -24,10 +24,10 @@
 
   <section class="section hub-shell">
     <div class="hub-tabs" data-hub-tabs>
-      <button class="is-on" type="button" data-hub-tab="overview"><small>01</small>大会概要</button>
-      <button type="button" data-hub-tab="greeting"><small>02</small>あいさつ</button>
-      <button type="button" data-hub-tab="partners"><small>03</small>協賛企業・団体</button>
-      <button type="button" data-hub-tab="data"><small>04</small>チームと結果</button>
+      <button class="is-on" type="button" data-hub-tab="overview"><small>01</small><span data-i18n="cup.tab.overview">大会概要</span></button>
+      <button type="button" data-hub-tab="greeting"><small>02</small><span data-i18n="cup.tab.greeting">あいさつ</span></button>
+      <button type="button" data-hub-tab="partners"><small>03</small><span data-i18n="cup.tab.partners">協賛企業・団体</span></button>
+      <button type="button" data-hub-tab="data"><small>04</small><span data-i18n="cup.tab.data">チームと結果</span></button>
     </div>
 
     <div class="hub-panel" data-hub-panel="overview">
@@ -36,115 +36,115 @@
           <div class="fact-cards">
             <article>
               <span class="ico ico-calendar" aria-hidden="true"></span>
-              <small>日程</small>
+              <small data-i18n="ov.date">日程</small>
               <b>2027</b>
               <em>Jan. 16, 17</em>
             </article>
             <article>
               <span class="ico ico-venue" aria-hidden="true"></span>
-              <small>会場</small>
+              <small data-i18n="ov.venue">会場</small>
               <b>J-GREEN</b>
               <em>SAKAI</em>
             </article>
             <article>
               <span class="ico ico-teams" aria-hidden="true"></span>
-              <small>チーム数</small>
+              <small data-i18n="ov.teams">チーム数</small>
               <b>24</b>
-              <em>U10, U12 各12チーム</em>
+              <em data-i18n="ov.jp.teams">U10, U12 各12チーム</em>
             </article>
           </div>
           <article class="nation-card">
             <div>
-              <small>参加国</small>
-              <b>3カ国</b>
+              <small data-i18n="ov.nations">参加国</small>
+              <b data-i18n="ov.jp.nations">3カ国</b>
             </div>
             <ul class="flag-list">
-              <li><img src="assets/flags/th.svg" alt=""><span>タイ</span></li>
-              <li><img src="assets/flags/jp.svg" alt=""><span>日本</span></li>
-              <li><img src="assets/flags/au.svg" alt=""><span>オーストラリア</span></li>
+              <li><img src="assets/flags/th.svg" alt=""><span data-i18n="nation.th">タイ</span></li>
+              <li><img src="assets/flags/jp.svg" alt=""><span data-i18n="nation.jp">日本</span></li>
+              <li><img src="assets/flags/au.svg" alt=""><span data-i18n="nation.au">オーストラリア</span></li>
             </ul>
           </article>
           <div class="overview-detail">
             <article class="format-panel">
-              <h3>形式</h3>
+              <h3 data-i18n="ov.format">形式</h3>
               <div class="day-block">
                 <p class="day-label">Day 1 <span>Jan. 16</span></p>
-                <h4>リーグ戦</h4>
+                <h4 data-i18n="ov.league">リーグ戦</h4>
                 <ul>
-                  <li>各6チームのブロック予選</li>
-                  <li>20分1本（10分でコート交代）</li>
-                  <li>各チーム5試合</li>
+                  <li data-i18n="ov.jp.d1a">各6チームのブロック予選</li>
+                  <li data-i18n="ov.jp.d1b">20分1本（10分でコート交代）</li>
+                  <li data-i18n="ov.jp.d1c">各チーム5試合</li>
                 </ul>
               </div>
               <div class="day-block">
                 <p class="day-label">Day 2 <span>Jan. 17</span></p>
-                <h4>順位トーナメント戦</h4>
+                <h4 data-i18n="ov.rankT">順位トーナメント戦</h4>
                 <ul>
-                  <li>1位と2位：決勝トーナメント</li>
-                  <li>3位と4位：中位トーナメント</li>
-                  <li>5位と6位：下位トーナメント</li>
-                  <li>20分ハーフ</li>
-                  <li>各チーム2試合</li>
+                  <li data-i18n="ov.jp.d2a">1位と2位：決勝トーナメント</li>
+                  <li data-i18n="ov.jp.d2b">3位と4位：中位トーナメント</li>
+                  <li data-i18n="ov.jp.d2c">5位と6位：下位トーナメント</li>
+                  <li data-i18n="ov.jp.d2d">20分ハーフ</li>
+                  <li data-i18n="ov.jp.d2e">各チーム2試合</li>
                 </ul>
               </div>
             </article>
             <div class="spec-grid">
               <article>
                 <span class="ico ico-clock" aria-hidden="true"></span>
-                <h3>試合時間</h3>
-                <p>Day 1: 20分1本<br>Day 2: 20分ハーフ</p>
+                <h3 data-i18n="ov.time">試合時間</h3>
+                <p data-i18n="ov.jp.time">Day 1: 20分1本<br>Day 2: 20分ハーフ</p>
               </article>
               <article>
                 <span class="ico ico-pitch" aria-hidden="true"></span>
-                <h3>ピッチ</h3>
-                <p>68m × 50m<br>8人制コート</p>
+                <h3 data-i18n="ov.pitch">ピッチ</h3>
+                <p data-i18n="ov.jp.pitch">68m × 50m<br>8人制コート</p>
               </article>
               <article>
                 <span class="ico ico-whistle" aria-hidden="true"></span>
-                <h3>ルール</h3>
-                <p>オフサイド<br>あり</p>
+                <h3 data-i18n="ov.rules">ルール</h3>
+                <p data-i18n="ov.offsideOn">オフサイド<br>あり</p>
               </article>
               <article>
                 <span class="ico ico-ball" aria-hidden="true"></span>
-                <h3>試合数</h3>
-                <p>7試合 / チーム<br>確定</p>
+                <h3 data-i18n="ov.matches">試合数</h3>
+                <p data-i18n="ov.jp.matches">7試合 / チーム<br>確定</p>
               </article>
             </div>
           </div>
         </div>
       </div>
       <div data-tour-panel="TH2027" hidden>
-        <p class="lede overview-lead">Cilie Sports Club と YUKI FOOTBALL ACADEMY の共同主催。タイでの第4回大会です。</p>
+        <p class="lede overview-lead" data-i18n="ov.th.lead">Cilie Sports Club と YUKI FOOTBALL ACADEMY の共同主催。タイでの第4回大会です。</p>
         <div class="overview-board">
           <div class="fact-cards">
             <article>
               <span class="ico ico-calendar" aria-hidden="true"></span>
-              <small>日程</small>
+              <small data-i18n="ov.date">日程</small>
               <b>2027</b>
               <em>Feb. 13, 14</em>
             </article>
             <article>
               <span class="ico ico-venue" aria-hidden="true"></span>
-              <small>会場</small>
+              <small data-i18n="ov.venue">会場</small>
               <b>Rugby School</b>
               <em>Pattaya</em>
             </article>
             <article>
               <span class="ico ico-teams" aria-hidden="true"></span>
-              <small>チーム数</small>
+              <small data-i18n="ov.teams">チーム数</small>
               <b>40</b>
               <em>U10, U12, U15</em>
             </article>
           </div>
           <article class="nation-card">
             <div>
-              <small>海外からの参加チーム数</small>
-              <b>10チーム</b>
+              <small data-i18n="ov.th.nations">海外からの参加チーム数</small>
+              <b data-i18n="ov.th.nationsCount">10チーム</b>
             </div>
             <ul class="flag-list">
-              <li><img src="assets/flags/th.svg" alt=""><span>タイ</span></li>
-              <li><img src="assets/flags/jp.svg" alt=""><span>日本</span></li>
-              <li><img src="assets/flags/id.svg" alt=""><span>インドネシア</span></li>
+              <li><img src="assets/flags/th.svg" alt=""><span data-i18n="nation.th">タイ</span></li>
+              <li><img src="assets/flags/jp.svg" alt=""><span data-i18n="nation.jp">日本</span></li>
+              <li><img src="assets/flags/id.svg" alt=""><span data-i18n="nation.id">インドネシア</span></li>
             </ul>
           </article>
           <div class="category-grid">
@@ -152,55 +152,55 @@
               <h3>U10, U12</h3>
               <div class="day-block">
                 <p class="day-label">Day 1 <span>Feb. 13</span></p>
-                <h4>リーグ戦</h4>
+                <h4 data-i18n="ov.league">リーグ戦</h4>
                 <ul>
-                  <li>各4チームのブロック予選</li>
-                  <li>15分ハーフ（休憩3分）</li>
-                  <li>各チーム3試合</li>
+                  <li data-i18n="ov.u1012.d1a">各4チームのブロック予選</li>
+                  <li data-i18n="ov.u1012.d1b">15分ハーフ（休憩3分）</li>
+                  <li data-i18n="ov.u1012.d1c">各チーム3試合</li>
                 </ul>
               </div>
               <div class="day-block">
                 <p class="day-label">Day 2 <span>Feb. 14</span></p>
-                <h4>順位決定戦</h4>
+                <h4 data-i18n="ov.rankMatch">順位決定戦</h4>
                 <ul>
-                  <li>1位と2位：決勝トーナメント</li>
-                  <li>3位：3位リーグ</li>
-                  <li>4位：4位リーグ</li>
-                  <li>決勝Tは15分ハーフ、3位・4位リーグは20分1本</li>
-                  <li>各チーム3試合</li>
+                  <li data-i18n="ov.jp.d2a">1位と2位：決勝トーナメント</li>
+                  <li data-i18n="ov.u1012.d2b">3位：3位リーグ</li>
+                  <li data-i18n="ov.u1012.d2c">4位：4位リーグ</li>
+                  <li data-i18n="ov.u1012.d2d">決勝Tは15分ハーフ、3位・4位リーグは20分1本</li>
+                  <li data-i18n="ov.u1012.d1c">各チーム3試合</li>
                 </ul>
               </div>
               <div class="mini-specs">
-                <div><span class="ico ico-pitch" aria-hidden="true"></span><p>50m × 32m<br>7人制コート</p></div>
-                <div><span class="ico ico-whistle" aria-hidden="true"></span><p>オフサイド<br>なし</p></div>
-                <div><span class="ico ico-ball" aria-hidden="true"></span><p>6試合 / チーム<br>確定</p></div>
+                <div><span class="ico ico-pitch" aria-hidden="true"></span><p data-i18n="ov.u1012.pitch">50m × 32m<br>7人制コート</p></div>
+                <div><span class="ico ico-whistle" aria-hidden="true"></span><p data-i18n="ov.offsideOff">オフサイド<br>なし</p></div>
+                <div><span class="ico ico-ball" aria-hidden="true"></span><p data-i18n="ov.u1012.matches">6試合 / チーム<br>確定</p></div>
               </div>
             </article>
             <article class="format-panel">
               <h3>U15</h3>
               <div class="day-block">
                 <p class="day-label">Day 1 <span>Feb. 13</span></p>
-                <h4>リーグ戦</h4>
+                <h4 data-i18n="ov.league">リーグ戦</h4>
                 <ul>
-                  <li>各4チームのブロック予選</li>
-                  <li>40分1本</li>
-                  <li>各チーム3試合</li>
+                  <li data-i18n="ov.u1012.d1a">各4チームのブロック予選</li>
+                  <li data-i18n="ov.u15.d1b">40分1本</li>
+                  <li data-i18n="ov.u1012.d1c">各チーム3試合</li>
                 </ul>
               </div>
               <div class="day-block">
                 <p class="day-label">Day 2 <span>Feb. 14</span></p>
-                <h4>順位トーナメント戦</h4>
+                <h4 data-i18n="ov.rankT">順位トーナメント戦</h4>
                 <ul>
-                  <li>1位と2位：決勝トーナメント</li>
-                  <li>3位と4位：下位トーナメント</li>
-                  <li>40分1本（20分でコート交代）</li>
-                  <li>各チーム2試合</li>
+                  <li data-i18n="ov.jp.d2a">1位と2位：決勝トーナメント</li>
+                  <li data-i18n="ov.u15.d2b">3位と4位：下位トーナメント</li>
+                  <li data-i18n="ov.u15.d2c">40分1本（20分でコート交代）</li>
+                  <li data-i18n="ov.jp.d2e">各チーム2試合</li>
                 </ul>
               </div>
               <div class="mini-specs">
-                <div><span class="ico ico-pitch" aria-hidden="true"></span><p>105m × 68m<br>11人制コート</p></div>
-                <div><span class="ico ico-whistle" aria-hidden="true"></span><p>オフサイド<br>あり</p></div>
-                <div><span class="ico ico-ball" aria-hidden="true"></span><p>5試合 / チーム<br>確定</p></div>
+                <div><span class="ico ico-pitch" aria-hidden="true"></span><p data-i18n="ov.u15.pitch">105m × 68m<br>11人制コート</p></div>
+                <div><span class="ico ico-whistle" aria-hidden="true"></span><p data-i18n="ov.offsideOn">オフサイド<br>あり</p></div>
+                <div><span class="ico ico-ball" aria-hidden="true"></span><p data-i18n="ov.u15.matches">5試合 / チーム<br>確定</p></div>
               </div>
             </article>
           </div>
@@ -210,46 +210,46 @@
 
     <div class="hub-panel" data-hub-panel="greeting" hidden>
       <div data-tour-panel="JP2027">
-        <p class="kicker">Purpose</p>
-        <h2 class="display">大会の目的</h2>
+        <p class="kicker" data-i18n="jp.purpose.kicker">Purpose</p>
+        <h2 class="display" data-i18n="jp.purpose.title">大会の目的</h2>
         <div class="letter">
-          <p>本大会は、サッカーを通じた国際交流を促進するとともに、これからのグローバル社会を力強く生き抜くことのできる人材の育成を目的として開催いたします。</p>
-          <p>大阪府では、「第2次大阪府教育振興基本計画」において、大阪の教育がはぐくむ人物像として、「人生を自ら切り拓いていく人」「認め合い、尊重し協働していく人」「世界や地域とつながり社会に貢献していく人」を掲げています。本大会もこの理念に共感し、スポーツを通じて子どもたちがこれらの資質や能力を育むことのできる、実践的な学びの場を創出したいと考えております。</p>
-          <p>国際大会という日常とは異なる環境の中で、言葉や文化、習慣の違いに触れ、自ら考え、行動する経験は、これからの社会を生きていくうえで大きな財産となります。また、勝利の喜びや目標を達成する充実感だけではなく、思い通りにならない経験や敗戦の悔しさを通じて、自分自身の課題に気づき、努力を積み重ねることの必要性を実感してほしいと考えております。</p>
-          <p>大切なのは、大会で得られた結果だけではなく、その経験から何を学び、その後の行動や日常生活にどのような変化を生み出すことができるかということです。サッカーという競技の枠を越え、主体性、協調性、社会性、そして困難を乗り越える力を育む機会を提供することで、子どもたちが一人の人間として大きく成長するきっかけをつくり、次世代を担う人材の育成に貢献してまいります。</p>
+          <p data-i18n="jp.purpose.p1">本大会は、サッカーを通じた国際交流を促進するとともに、これからのグローバル社会を力強く生き抜くことのできる人材の育成を目的として開催いたします。</p>
+          <p data-i18n="jp.purpose.p2">大阪府では、「第2次大阪府教育振興基本計画」において、大阪の教育がはぐくむ人物像として、「人生を自ら切り拓いていく人」「認め合い、尊重し協働していく人」「世界や地域とつながり社会に貢献していく人」を掲げています。本大会もこの理念に共感し、スポーツを通じて子どもたちがこれらの資質や能力を育むことのできる、実践的な学びの場を創出したいと考えております。</p>
+          <p data-i18n="jp.purpose.p3">国際大会という日常とは異なる環境の中で、言葉や文化、習慣の違いに触れ、自ら考え、行動する経験は、これからの社会を生きていくうえで大きな財産となります。また、勝利の喜びや目標を達成する充実感だけではなく、思い通りにならない経験や敗戦の悔しさを通じて、自分自身の課題に気づき、努力を積み重ねることの必要性を実感してほしいと考えております。</p>
+          <p data-i18n="jp.purpose.p4">大切なのは、大会で得られた結果だけではなく、その経験から何を学び、その後の行動や日常生活にどのような変化を生み出すことができるかということです。サッカーという競技の枠を越え、主体性、協調性、社会性、そして困難を乗り越える力を育む機会を提供することで、子どもたちが一人の人間として大きく成長するきっかけをつくり、次世代を担う人材の育成に貢献してまいります。</p>
         </div>
         <div class="letter greeting-letter">
-          <p class="kicker">代表の挨拶</p>
+          <p class="kicker" data-i18n="jp.united.kicker">代表の挨拶</p>
           <h2 class="display">株式会社ユナイテッド</h2>
-          <p>この度は、本大会にご参加いただき、誠にありがとうございます。日本国内をはじめ、海外からも多くのチームを大阪にお迎えし、サッカーを通じた国際交流の機会を創出できることを、大変嬉しく思います。</p>
-          <p>本大会は、単に勝敗を競うだけの大会ではありません。国や言葉、文化の違いを越え、同じ夢や目標を持つ仲間たちと出会い、互いに刺激を受け、世界の広さを肌で感じることのできる貴重な機会です。</p>
-          <p>子どもたちには、目の前の勝利に全力でこだわるとともに、失敗を恐れず挑戦すること、相手を尊重すること、そして仲間とともに成長する喜びを感じてほしいと願っています。今日の出会い、悔しさ、喜び、そして一つひとつの挑戦が、数年後の大きな成長につながると信じています。</p>
-          <p>この大会をきっかけに、子どもたちがより大きな夢を描き、自分自身の可能性を信じ、世界へ羽ばたいていくことを心から期待しています。私たちは、子どもたちの未来のために、これからも挑戦できる環境と、かけがえのない経験を届け続けてまいります。</p>
-          <p>最後に、本大会の開催にあたり、ご尽力いただきました関係者の皆様、指導者の皆様、そして子どもたちの挑戦を支えてくださる保護者の皆様に、心より感謝申し上げます。</p>
-          <p>この大阪の地から、未来へ、そして世界へ。本大会が、すべての選手にとって新たな夢への第一歩となることを願っております。</p>
+          <p data-i18n="jp.united.p1">この度は、本大会にご参加いただき、誠にありがとうございます。日本国内をはじめ、海外からも多くのチームを大阪にお迎えし、サッカーを通じた国際交流の機会を創出できることを、大変嬉しく思います。</p>
+          <p data-i18n="jp.united.p2">本大会は、単に勝敗を競うだけの大会ではありません。国や言葉、文化の違いを越え、同じ夢や目標を持つ仲間たちと出会い、互いに刺激を受け、世界の広さを肌で感じることのできる貴重な機会です。</p>
+          <p data-i18n="jp.united.p3">子どもたちには、目の前の勝利に全力でこだわるとともに、失敗を恐れず挑戦すること、相手を尊重すること、そして仲間とともに成長する喜びを感じてほしいと願っています。今日の出会い、悔しさ、喜び、そして一つひとつの挑戦が、数年後の大きな成長につながると信じています。</p>
+          <p data-i18n="jp.united.p4">この大会をきっかけに、子どもたちがより大きな夢を描き、自分自身の可能性を信じ、世界へ羽ばたいていくことを心から期待しています。私たちは、子どもたちの未来のために、これからも挑戦できる環境と、かけがえのない経験を届け続けてまいります。</p>
+          <p data-i18n="jp.united.p5">最後に、本大会の開催にあたり、ご尽力いただきました関係者の皆様、指導者の皆様、そして子どもたちの挑戦を支えてくださる保護者の皆様に、心より感謝申し上げます。</p>
+          <p data-i18n="jp.united.p6">この大阪の地から、未来へ、そして世界へ。本大会が、すべての選手にとって新たな夢への第一歩となることを願っております。</p>
           <div class="sign">
-            <span>株式会社ユナイテッド 代表</span>
+            <span data-i18n="jp.united.role">株式会社ユナイテッド 代表</span>
             <b>戎谷 敏浩</b>
           </div>
         </div>
       </div>
       <div data-tour-panel="TH2027" hidden>
-        <p class="kicker">Greeting</p>
-        <h2 class="display">第4回大会のあいさつ</h2>
+        <p class="kicker" data-i18n="th.greet.kicker">Greeting</p>
+        <h2 class="display" data-i18n="th.greet.title">第4回大会のあいさつ</h2>
         <div class="letter">
-          <p>本大会「アジアチャンピオンシップ」は、タイにて第4回目の開催を迎えることとなりました。これまでの開催を通じて、育成年代の子どもたちに国際舞台での貴重な経験を提供し、サッカーを通じた国際交流と人材育成に取り組んでまいりました。</p>
-          <p>異なる文化や価値観に触れ、国境を越えて仲間と競い合う経験は、子どもたちの視野を広げ、未来の可能性を切り拓く大きなきっかけとなります。本大会が、子どもたちの新たな「気づき」「出会い」「挑戦」を生み出し、将来につながるかけがえのない経験となることを願っております。今大会においても、運営一同、子どもたちの成長を第一に考え、精一杯取り組んでまいります。</p>
-          <p>この度、第4回目となる「AMAZING THAILAND ASIA CHAMPIONSHIP 2027」を、Cilie Sports Club と YUKI FOOTBALL ACADEMY の共同主催という形で開催できることを、大変嬉しく思います。</p>
-          <p>私たちは、サッカーを通じて子どもたちがより早く「世界」に触れ、自らの可能性を広げられる環境をつくりたいという思いで、本大会を企画しております。勝敗だけではなく、異なる文化や価値観を持つ選手たちと同じフィールドに立ち、互いを尊重し、全力で競い合うことに大きな価値があると考えています。</p>
-          <p>今回の共同開催を通じて、両クラブがこれまで培ってきた経験やネットワークを生かし、子どもたちにとってより魅力的で、夢や目標を持つきっかけとなる大会を創り上げていきたいと考えております。そして、タイ国内のみならず、世界各国の選手たちが「いつかこの大会に出場したい」と憧れるような国際大会へと発展させていくことを目指します。</p>
-          <p>2027年は日本とタイの外交関係樹立140周年という記念すべき年でもあります。この大会が両国をはじめ、アジア、そして世界をつなぐ架け橋となることを願っております。</p>
-          <p>本大会の開催にあたり、国内外からご参加いただくチーム関係者の皆様、ご協賛企業の皆様、そして大会を支えてくださるすべての方々に、心より感謝申し上げます。選手一人ひとりがこの舞台で得た経験を人生の糧とし、自らの夢に向かって力強く歩んでいくことを期待しています。皆様にとって、心に残る素晴らしい大会となりますように。</p>
+          <p data-i18n="th.greet.p1">本大会「アジアチャンピオンシップ」は、タイにて第4回目の開催を迎えることとなりました。これまでの開催を通じて、育成年代の子どもたちに国際舞台での貴重な経験を提供し、サッカーを通じた国際交流と人材育成に取り組んでまいりました。</p>
+          <p data-i18n="th.greet.p2">異なる文化や価値観に触れ、国境を越えて仲間と競い合う経験は、子どもたちの視野を広げ、未来の可能性を切り拓く大きなきっかけとなります。本大会が、子どもたちの新たな「気づき」「出会い」「挑戦」を生み出し、将来につながるかけがえのない経験となることを願っております。今大会においても、運営一同、子どもたちの成長を第一に考え、精一杯取り組んでまいります。</p>
+          <p data-i18n="th.greet.p3">この度、第4回目となる「AMAZING THAILAND ASIA CHAMPIONSHIP 2027」を、Cilie Sports Club と YUKI FOOTBALL ACADEMY の共同主催という形で開催できることを、大変嬉しく思います。</p>
+          <p data-i18n="th.greet.p4">私たちは、サッカーを通じて子どもたちがより早く「世界」に触れ、自らの可能性を広げられる環境をつくりたいという思いで、本大会を企画しております。勝敗だけではなく、異なる文化や価値観を持つ選手たちと同じフィールドに立ち、互いを尊重し、全力で競い合うことに大きな価値があると考えています。</p>
+          <p data-i18n="th.greet.p5">今回の共同開催を通じて、両クラブがこれまで培ってきた経験やネットワークを生かし、子どもたちにとってより魅力的で、夢や目標を持つきっかけとなる大会を創り上げていきたいと考えております。そして、タイ国内のみならず、世界各国の選手たちが「いつかこの大会に出場したい」と憧れるような国際大会へと発展させていくことを目指します。</p>
+          <p data-i18n="th.greet.p6">2027年は日本とタイの外交関係樹立140周年という記念すべき年でもあります。この大会が両国をはじめ、アジア、そして世界をつなぐ架け橋となることを願っております。</p>
+          <p data-i18n="th.greet.p7">本大会の開催にあたり、国内外からご参加いただくチーム関係者の皆様、ご協賛企業の皆様、そして大会を支えてくださるすべての方々に、心より感謝申し上げます。選手一人ひとりがこの舞台で得た経験を人生の糧とし、自らの夢に向かって力強く歩んでいくことを期待しています。皆様にとって、心に残る素晴らしい大会となりますように。</p>
           <div class="sign">
-            <span>Cilie Sports Club 代表</span>
+            <span data-i18n="th.cilie.role">Cilie Sports Club 代表</span>
             <b>多田 大介</b>
           </div>
           <div class="sign">
-            <span>YUKI FOOTBALL ACADEMY 代表</span>
+            <span data-i18n="th.yuki.role">YUKI FOOTBALL ACADEMY 代表</span>
             <b>大久保 剛志</b>
           </div>
         </div>
@@ -261,49 +261,49 @@
         <div class="letter partner-greeting">
           <p class="kicker">Title Sponsor</p>
           <h2 class="display">HOTEL BAY GULLS</h2>
-          <p>本大会のご開催、心よりお祝い申し上げます。国境を越えて挑戦する子どもたちの姿に深く共感し、協賛という形で携われることを大変光栄に存じます。</p>
-          <p>私どもホテルベイガルズは、大阪府泉南郡田尻町で「心安らぐ上質なひととき」をご提供するホテルとして、日々多くのお客さまをお迎えしております。より良い大会づくりに貢献するとともに、子どもたちのさらなる成長と輝かしい未来をスタッフ一同心より願っております。</p>
+          <p data-i18n="jp.bay.p1">本大会のご開催、心よりお祝い申し上げます。国境を越えて挑戦する子どもたちの姿に深く共感し、協賛という形で携われることを大変光栄に存じます。</p>
+          <p data-i18n="jp.bay.p2">私どもホテルベイガルズは、大阪府泉南郡田尻町で「心安らぐ上質なひととき」をご提供するホテルとして、日々多くのお客さまをお迎えしております。より良い大会づくりに貢献するとともに、子どもたちのさらなる成長と輝かしい未来をスタッフ一同心より願っております。</p>
           <div class="sign">
-            <span>ホテルベイガルズ</span>
-            <b>総支配人・フロントスタッフ一同</b>
+            <span data-i18n="jp.bay.role">ホテルベイガルズ</span>
+            <b data-i18n="jp.bay.name">総支配人・フロントスタッフ一同</b>
           </div>
         </div>
         <div class="partner-cards">
           <article><small>Title Sponsor</small><h3>HOTEL BAY GULLS</h3></article>
           <article><h3>stayG</h3></article>
-          <article><h3>エスペランサ熊本</h3></article>
+          <article><h3 data-i18n="partner.kumamoto">エスペランサ熊本</h3></article>
           <article><h3>TSUNAGE</h3></article>
-          <article><h3>株式会社モルテン</h3></article>
+          <article><h3 data-i18n="partner.molten">株式会社モルテン</h3></article>
           <article><h3>cocorosso</h3></article>
-          <article><h3>株式会社ユナイテッド</h3></article>
+          <article><h3 data-i18n="partner.united">株式会社ユナイテッド</h3></article>
         </div>
         <div class="letter partner-letter">
-          <p>私たちサイレコエスペランサ熊本は、2026年7月28日に発生した熊本地震により甚大な被害を受けました。遠方のグラウンドや仮設照明を利用した練習、駐車場に人工芝を敷いて活動するなど、厳しい環境の中でも、子どもたちは懸命にサッカーを続けてきました。</p>
-          <p>今回のアジア大会への参加が、子どもたちにとって前を向くきっかけとなり、サッカーの楽しさや仲間との絆を改めて感じられる機会となることを願っています。</p>
-          <p>また、本大会では熊本地震の復興支援として、参加する子どもたちや各チームとともに、義援金を募る活動を実施いたします。国やチームの垣根を越え、サッカーファミリーの力を一つにすることで、子どもたちが笑顔でサッカーに打ち込める環境を取り戻す一助となれば幸いです。</p>
-          <p>皆様の温かいご支援とご協力を心よりお願い申し上げます。サッカーを通じて、支援の輪を広げよう。</p>
+          <p data-i18n="jp.esperanza.p1">私たちサイレコエスペランサ熊本は、2026年7月28日に発生した熊本地震により甚大な被害を受けました。遠方のグラウンドや仮設照明を利用した練習、駐車場に人工芝を敷いて活動するなど、厳しい環境の中でも、子どもたちは懸命にサッカーを続けてきました。</p>
+          <p data-i18n="jp.esperanza.p2">今回のアジア大会への参加が、子どもたちにとって前を向くきっかけとなり、サッカーの楽しさや仲間との絆を改めて感じられる機会となることを願っています。</p>
+          <p data-i18n="jp.esperanza.p3">また、本大会では熊本地震の復興支援として、参加する子どもたちや各チームとともに、義援金を募る活動を実施いたします。国やチームの垣根を越え、サッカーファミリーの力を一つにすることで、子どもたちが笑顔でサッカーに打ち込める環境を取り戻す一助となれば幸いです。</p>
+          <p data-i18n="jp.esperanza.p4">皆様の温かいご支援とご協力を心よりお願い申し上げます。サッカーを通じて、支援の輪を広げよう。</p>
         </div>
       </div>
       <div data-tour-panel="TH2027" hidden>
         <div class="letter partner-greeting">
           <p class="kicker">Amazing Thailand</p>
-          <h2 class="display">タイ国政府観光庁</h2>
-          <p>サワディーカップ。タイ国政府観光庁を代表いたしまして、“AMAZING THAILAND ASIA CHAMPIONSHIP 2027”の開催を、心よりお祝い申し上げます。</p>
-          <p>2027年は日本とタイの外交関係樹立140周年という記念すべき節目の年にあたります。その年に未来を担う若いアスリートたちが、スポーツを通じて国境を越えた友情を育み、お互いの文化を理解し、体験する機会が生まれることを大変うれしく思います。</p>
-          <p>タイは「スポーツツーリズム」の魅力にあふれた国です。温暖な気候、充実したスポーツ施設、そして何よりも心のこもった温かいおもてなしによって、世界各国から訪れるアスリートを歓迎しています。</p>
-          <p>競技の場では全力を尽くしていただくとともに、タイの豊かな文化や美味しい料理、そして現地の人々との交流も存分に楽しんでいただきたいと思います。この大会が大きな成功をおさめることを心より願っています。また、タイで過ごす時間が、参加するすべての選手、コーチ、そして保護者の皆様にとって、生涯忘れることのない素晴らしい思い出となることを願っております。</p>
+          <h2 class="display" data-i18n="th.tat.title">タイ国政府観光庁</h2>
+          <p data-i18n="th.tat.p1">サワディーカップ。タイ国政府観光庁を代表いたしまして、“AMAZING THAILAND ASIA CHAMPIONSHIP 2027”の開催を、心よりお祝い申し上げます。</p>
+          <p data-i18n="th.tat.p2">2027年は日本とタイの外交関係樹立140周年という記念すべき節目の年にあたります。その年に未来を担う若いアスリートたちが、スポーツを通じて国境を越えた友情を育み、お互いの文化を理解し、体験する機会が生まれることを大変うれしく思います。</p>
+          <p data-i18n="th.tat.p3">タイは「スポーツツーリズム」の魅力にあふれた国です。温暖な気候、充実したスポーツ施設、そして何よりも心のこもった温かいおもてなしによって、世界各国から訪れるアスリートを歓迎しています。</p>
+          <p data-i18n="th.tat.p4">競技の場では全力を尽くしていただくとともに、タイの豊かな文化や美味しい料理、そして現地の人々との交流も存分に楽しんでいただきたいと思います。この大会が大きな成功をおさめることを心より願っています。また、タイで過ごす時間が、参加するすべての選手、コーチ、そして保護者の皆様にとって、生涯忘れることのない素晴らしい思い出となることを願っております。</p>
           <div class="sign">
-            <span>タイ国政府観光庁 東京事務所 所長</span>
+            <span data-i18n="th.tat.role">タイ国政府観光庁 東京事務所 所長</span>
             <b>セークサン・スィープライワン</b>
           </div>
         </div>
         <div class="partner-cards">
           <article><small>Official</small><h3>AMAZING THAILAND</h3></article>
           <article><h3>Global Support</h3></article>
-          <article><h3>エスペランサ熊本</h3></article>
-          <article><h3>ことびあクリニック</h3></article>
+          <article><h3 data-i18n="partner.kumamoto">エスペランサ熊本</h3></article>
+          <article><h3 data-i18n="partner.kotobia">ことびあクリニック</h3></article>
           <article><h3>Molten Thailand</h3></article>
-          <article><h3>サイパンヤーランシット校</h3></article>
+          <article><h3 data-i18n="partner.saipanya">サイパンヤーランシット校</h3></article>
           <article><h3>365 cafe</h3></article>
           <article><h3>cocorosso</h3></article>
           <article><h3>NOGUCHIPINTO</h3></article>
@@ -311,17 +311,17 @@
       </div>
       <div class="inquiry-block" id="inquiry">
         <p class="kicker">Inquiry</p>
-        <h2 class="display">ご相談</h2>
-        <p class="lede">協賛、取材、チーム参加など、お気軽にご連絡ください。</p>
+        <h2 class="display" data-i18n="form.title">ご相談</h2>
+        <p class="lede" data-i18n="form.lede">協賛、取材、チーム参加など、お気軽にご連絡ください。</p>
         <form class="form" data-inquiry>
           <div class="form-row">
             <div class="field">
               <label for="name">Name</label>
-              <input id="name" name="name" required placeholder="お名前">
+              <input id="name" name="name" required placeholder="お名前" data-i18n-placeholder="form.name">
             </div>
             <div class="field">
               <label for="company">Company</label>
-              <input id="company" name="company" placeholder="会社名・団体名">
+              <input id="company" name="company" placeholder="会社名・団体名" data-i18n-placeholder="form.company">
             </div>
           </div>
           <div class="form-row">
@@ -332,19 +332,19 @@
             <div class="field">
               <label for="interest">Interest</label>
               <select id="interest" name="interest">
-                <option>協賛について</option>
-                <option>取材 / メディア</option>
-                <option>チーム参加</option>
-                <option>その他</option>
+                <option data-i18n="form.interest.sponsor">協賛について</option>
+                <option data-i18n="form.interest.media">取材 / メディア</option>
+                <option data-i18n="form.interest.team">チーム参加</option>
+                <option data-i18n="form.interest.other">その他</option>
               </select>
             </div>
           </div>
           <div class="field">
             <label for="message">Message</label>
-            <textarea id="message" name="message" placeholder="ご関心の内容をご記入ください"></textarea>
+            <textarea id="message" name="message" placeholder="ご関心の内容をご記入ください" data-i18n-placeholder="form.message"></textarea>
           </div>
-          <button class="btn btn-solid" type="submit">送信する</button>
-          <p class="muted" data-form-note>送信後、弊社スタッフが確認次第、連絡差し上げます。</p>
+          <button class="btn btn-solid" type="submit" data-i18n="form.submit">送信する</button>
+          <p class="muted" data-form-note data-i18n="form.note">送信後、弊社スタッフが確認次第、連絡差し上げます。</p>
         </form>
       </div>
     </div>
@@ -352,17 +352,18 @@
     <div class="hub-panel" data-hub-panel="data" hidden>
       <div class="switch-row compact" data-categories></div>
       <div class="switch-row compact" data-stages>
-        <button class="is-on" type="button" data-stage="teams">参加チーム</button>
-        <button type="button" data-stage="groups">予選</button>
-        <button type="button" data-stage="knockout">決勝トーナメント</button>
-        <button type="button" data-stage="results">最終結果</button>
+        <button class="is-on" type="button" data-stage="teams" data-i18n="cup.stage.teams">参加チーム</button>
+        <button type="button" data-stage="groups" data-i18n="cup.stage.groups">予選</button>
+        <button type="button" data-stage="knockout" data-i18n="cup.stage.knockout">決勝トーナメント</button>
+        <button type="button" data-stage="results" data-i18n="cup.stage.results">最終結果</button>
       </div>
       <div data-cup-view></div>
-      <p class="note">チーム名、ロゴ、メッセージ、スコアは <a href="https://docs.google.com/spreadsheets/d/11XZFgihSfS2jIJ2lAHq2QIbx124e0d82H2QXriQiRUY/edit" target="_blank" rel="noreferrer">大会シート</a> を更新すると反映されます。</p>
+      <p class="note" data-i18n="data.note">チーム名、ロゴ、メッセージ、スコアは <a href="https://docs.google.com/spreadsheets/d/11XZFgihSfS2jIJ2lAHq2QIbx124e0d82H2QXriQiRUY/edit" target="_blank" rel="noreferrer">大会シート</a> を更新すると反映されます。</p>
     </div>
   </section>
 
   <footer class="site-footer" data-footer></footer>
+  <script src="js/i18n.js"></script>
   <script src="js/site.js"></script>
   <script src="js/cup.js"></script>
 </body>
