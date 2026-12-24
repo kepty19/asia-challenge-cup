@@ -1102,7 +1102,8 @@ body[data-page="cup"] { scroll-padding-top: 168px; }
   to { opacity: 1; transform: none; }
 }
 .hub-panel .letter { margin-left: 0; margin-right: 0; }
-.greeting-split { margin-top: 48px; }
+.greeting-split, .greeting-letter { margin-top: 48px; }
+.partner-greeting { margin-bottom: 40px; }
 .partner-letter { margin-top: 36px; }
 .inquiry-block { margin-top: 56px; }
 .inquiry-block .form { margin-top: 28px; }

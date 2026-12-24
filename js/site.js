@@ -2,7 +2,6 @@ const NAV = [
   { href: "index.html", id: "home", label: "Home" },
   { href: "cup.html?tour=JP2027", id: "japan", label: "Japan" },
   { href: "cup.html?tour=TH2027", id: "thailand", label: "Thailand" },
-  { href: "vision.html", id: "vision", label: "Vision" },
   { href: "gallery.html", id: "gallery", label: "Gallery" }
 ];
 
