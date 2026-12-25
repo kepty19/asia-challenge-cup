@@ -713,6 +713,15 @@ function renderCup(model) {
   if (state.stage === "results") mount.innerHTML = `<div class="result-grid">${renderResults(model)}</div>`;
 }
 
+function scrollHubToTop() {
+  if (!window.matchMedia("(max-width: 980px)").matches) return;
+  const root = document.documentElement;
+  const previous = root.style.scrollBehavior;
+  root.style.scrollBehavior = "auto";
+  window.scrollTo(0, 0);
+  root.style.scrollBehavior = previous;
+}
+
 function bindHub(getModel) {
   document.querySelector("[data-hub-tabs]")?.addEventListener("click", (event) => {
     const button = event.target.closest("[data-hub-tab]");
@@ -721,6 +730,7 @@ function bindHub(getModel) {
     const model = getModel();
     if (model) renderCup(model);
     else renderHub();
+    scrollHubToTop();
   });
 }
 
