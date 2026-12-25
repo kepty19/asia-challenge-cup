@@ -30,6 +30,7 @@ const CLUB_LOGOS = {
   "POWERGOAL FG": "assets/logos/clubs/powergoal-fg.jpg",
   "Global Athlete Pathways": "assets/logos/clubs/global-athlete-pathways.jpg",
   "セレッソ大阪": "assets/logos/clubs/cerezo-osaka.gif",
+  "Cerezo Bangkok": "assets/logos/clubs/cerezo-osaka.gif",
   "京都サンガ": "assets/logos/clubs/kyoto-sanga.jpeg",
   "CA愛知": "assets/logos/clubs/ca-aichi.jpg",
   "アルティスタ浅間": "assets/logos/clubs/artista-asama.jpeg",
@@ -137,6 +138,21 @@ function logoMarkup(team) {
     return `<img src="${escapeHtml(src)}" alt="${escapeHtml(name)}">`;
   }
   return `<span>${escapeHtml(initials(name))}</span>`;
+}
+
+const FLAG_BY_CODE = { JP: "jp", TH: "th", AU: "au", ID: "id" };
+const FLAG_BY_COUNTRY = {
+  日本: "jp",
+  タイ: "th",
+  オーストラリア: "au",
+  インドネシア: "id"
+};
+
+function flagMarkup(team) {
+  const code = String(team?.country_code || "").trim().toUpperCase();
+  const slug = FLAG_BY_CODE[code] || FLAG_BY_COUNTRY[String(team?.country || "").trim()] || "";
+  if (!slug) return "";
+  return `<img class="team-flag" src="assets/flags/${slug}.svg" alt="${escapeHtml(localizeCountry(team.country))}">`;
 }
 
 function escapeHtml(value) {
@@ -476,10 +492,8 @@ function renderTeams(model) {
     <article class="team-card">
       <header>
         <div class="team-logo">${logoMarkup(team)}</div>
-        <div>
-          <p class="team-country">${escapeHtml(localizeCountry(team.country))}</p>
-          <h3>${escapeHtml(localizeTeamField(team, "name"))}</h3>
-        </div>
+        <h3>${escapeHtml(localizeTeamField(team, "name"))}</h3>
+        ${flagMarkup(team)}
       </header>
       <p>${escapeHtml(localizeTeamField(team, "message") || tx("data.messageTbd", "メッセージは準備中です。"))}</p>
       <footer>${escapeHtml(team.category)} · ${escapeHtml(blockLabel(team.block))} ${escapeHtml(team.slot)}</footer>

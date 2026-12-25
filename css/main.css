@@ -1230,17 +1230,31 @@ body[data-page="cup"] { scroll-padding-top: 168px; }
 .team-card header {
   display: flex;
   gap: 14px;
-  align-items: center;
+  align-items: flex-start;
   background: #5c4033;
   color: #f8f1e7;
   padding: 16px 18px;
+}
+.team-card header h3 {
+  flex: 1;
+  min-width: 0;
+  align-self: center;
+}
+.team-flag {
+  width: 28px;
+  height: 19px;
+  object-fit: cover;
+  flex: 0 0 auto;
+  margin-top: 2px;
+  background: #fff;
+  border: 1px solid rgba(248, 241, 231, .4);
 }
 .team-card p { padding: 16px 18px 8px; }
 .team-card footer { padding: 0 18px 16px; color: var(--gold); font-size: 12px; letter-spacing: .08em; }
 .team-logo, .mini-logo, .side-team img, .side-team span {
   width: 48px;
   height: 48px;
-  border-radius: 50%;
+  border-radius: 0;
   background: #fff;
   color: #5c4033;
   display: grid;
@@ -1257,7 +1271,6 @@ body[data-page="cup"] { scroll-padding-top: 168px; }
   background: #fff;
   padding: 4px;
 }
-.team-country { color: #e4c9a4; font-size: 12px; letter-spacing: .12em; }
 .block-grid { grid-template-columns: 1fr; }
 .block-card { padding: 22px; min-width: 0; max-width: 100%; }
 .block-card header { margin-bottom: 14px; }
@@ -1559,7 +1572,7 @@ h2.display {
 }
 .team-card h3 { font-size: 20px; letter-spacing: .02em; }
 .team-card p { padding-top: 16px; }
-.team-country, .team-card footer {
+.team-card footer {
   font-family: var(--ui);
   letter-spacing: .12em;
 }
