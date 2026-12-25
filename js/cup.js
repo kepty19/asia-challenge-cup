@@ -501,7 +501,6 @@ function renderTeams(model) {
         ${flagMarkup(team)}
       </header>
       <p>${escapeHtml(localizeTeamField(team, "message") || tx("data.messageTbd", "メッセージは準備中です。"))}</p>
-      <footer>${escapeHtml(team.category)} · ${escapeHtml(blockLabel(team.block))} ${escapeHtml(team.slot)}</footer>
     </article>
   `).join("")}</div>`;
 }

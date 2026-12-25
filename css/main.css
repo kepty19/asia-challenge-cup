@@ -1261,8 +1261,7 @@ body[data-page="cup"] { scroll-padding-top: 168px; }
   background: #fff;
   border: 1px solid rgba(248, 241, 231, .4);
 }
-.team-card p { padding: 16px 18px 8px; }
-.team-card footer { padding: 0 18px 16px; color: var(--gold); font-size: 12px; letter-spacing: .08em; }
+.team-card p { padding: 16px 18px 18px; }
 .team-logo, .mini-logo, .side-team img, .side-team span {
   width: 48px;
   height: 48px;
@@ -1600,10 +1599,6 @@ h2.display {
 }
 .team-card h3 { font-size: 20px; letter-spacing: .02em; }
 .team-card p { padding-top: 16px; }
-.team-card footer {
-  font-family: var(--ui);
-  letter-spacing: .12em;
-}
 .block-card h3, .result-panel h3, .bracket-block h3 {
   font-size: 24px;
   letter-spacing: .03em;
