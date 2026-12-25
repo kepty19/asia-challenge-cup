@@ -1161,7 +1161,7 @@ h2.display span { color: var(--rose); font-style: italic; font-family: var(--ser
 .tourney-head { margin: 8px 0 22px; }
 .tourney-head h2 { font-family: var(--jp); font-size: clamp(28px, 4vw, 44px); font-weight: 500; }
 .tourney-head p { color: var(--muted); margin-top: 6px; }
-body[data-page="cup"] { scroll-padding-top: 168px; }
+body[data-page="cup"] { scroll-padding-top: 84px; }
 .hub-hero h1 { max-width: 16em; }
 .hub-hero-brand {
   width: 112px;
@@ -1193,10 +1193,6 @@ body[data-page="cup"] { scroll-padding-top: 168px; }
   margin: 0 0 36px;
   border: 1px solid var(--line);
   background: rgba(255,255,255,.42);
-  position: sticky;
-  top: 68px;
-  z-index: 20;
-  backdrop-filter: blur(16px);
 }
 .hub-tabs button {
   min-height: 84px;
@@ -1436,7 +1432,7 @@ body[data-page="message"] .letter { margin-left: 0; margin-right: 0; }
   .hero-meta, .stats, .pillars, .cards, .clubs, .rules, .articles, .articles.three, .films, .partners, .values, .split, .split.reverse, .tiers, .gallery, .footer-grid, .form-row, .cta-band, .edition-meta, .partner-lane, .event-grid, .fact-cards, .format-grid, .team-grid, .bracket-grid, .result-grid, .partner-cards, .overview-detail, .category-grid, .spec-grid, .mini-specs, .nation-card {
     grid-template-columns: 1fr;
   }
-  .hub-tabs { grid-template-columns: 1fr 1fr; top: 64px; }
+  .hub-tabs { grid-template-columns: 1fr 1fr; }
   .hub-tabs button { min-height: 72px; border-bottom: 1px solid var(--line); }
   .hub-tabs button:nth-child(2n) { border-right: 0; }
   .hub-tabs button:nth-child(n+3) { border-bottom: 0; }

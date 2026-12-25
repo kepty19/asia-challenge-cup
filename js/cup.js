@@ -717,9 +717,17 @@ function scrollHubToTop() {
   if (!window.matchMedia("(max-width: 980px)").matches) return;
   const root = document.documentElement;
   const previous = root.style.scrollBehavior;
-  root.style.scrollBehavior = "auto";
-  window.scrollTo(0, 0);
-  root.style.scrollBehavior = previous;
+  const jump = () => {
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    root.scrollTop = 0;
+    document.body.scrollTop = 0;
+  };
+  jump();
+  requestAnimationFrame(() => {
+    jump();
+    root.style.scrollBehavior = previous;
+  });
 }
 
 function bindHub(getModel) {
