@@ -1230,6 +1230,30 @@ body[data-page="cup"] { scroll-padding-top: 84px; }
   border-bottom: 1px solid var(--line);
 }
 .partner-letter { margin-top: 36px; }
+.support-note {
+  margin-top: 48px;
+  padding: 36px 0 8px;
+  border-top: 1px solid var(--line);
+}
+.support-note h2 {
+  margin: 12px 0 20px;
+  max-width: 22em;
+  font-family: var(--jp);
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: .04em;
+  color: var(--ink);
+}
+.support-title-break { display: none; }
+.support-note-body {
+  max-width: 46em;
+  font-family: var(--jp);
+  font-size: 14.5px;
+  line-height: 1.95;
+  color: #5f4d40;
+}
+.support-note-body p + p { margin-top: 1em; }
 .inquiry-block { margin-top: 56px; }
 .inquiry-block .form { margin-top: 28px; }
 .hub-panel[hidden],
@@ -1805,6 +1829,10 @@ table { font-size: 13px; letter-spacing: 0; }
   }
   .format-panel, .spec-grid article { padding: 22px 18px; }
   .letter, .hub-panel .letter { font-size: 16px; }
+  .support-note { margin-top: 36px; padding-top: 28px; }
+  .support-note h2 { font-size: 22px; }
+  .support-title-break { display: block; }
+  .support-note-body { font-size: 14px; }
   .page-hero h1 { font-size: clamp(32px, 9vw, 48px); }
   .gallery-feature img, .gallery-feature-film { height: 240px; min-height: 240px; }
   .sign b {
@@ -1822,7 +1850,9 @@ html[lang="en"] h1,
 html[lang="en"] h2.display,
 html[lang="en"] .hero-lead,
 html[lang="en"] .letter,
-html[lang="en"] .lede {
+html[lang="en"] .lede,
+html[lang="en"] .support-note h2,
+html[lang="en"] .support-note-body {
   font-family: "Cormorant Garamond", "Zen Old Mincho", serif;
 }
 html[lang="th"] {
@@ -1834,7 +1864,9 @@ html[lang="th"] h1,
 html[lang="th"] h2.display,
 html[lang="th"] .letter,
 html[lang="th"] .lede,
-html[lang="th"] .hero-lead {
+html[lang="th"] .hero-lead,
+html[lang="th"] .support-note h2,
+html[lang="th"] .support-note-body {
   font-family: "Noto Serif Thai", "Zen Old Mincho", serif;
   letter-spacing: 0;
 }
