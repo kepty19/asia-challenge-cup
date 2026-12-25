@@ -240,7 +240,7 @@ body[data-page="home"] .site-header:not(.is-scrolled) .lang-btn {
   background:
     linear-gradient(180deg, rgba(28,20,14,.58) 0%, rgba(28,20,14,.22) 36%, rgba(28,20,14,.78) 100%),
     linear-gradient(90deg, rgba(28,20,14,.46), transparent 48%),
-    url("../assets/match-01.jpg") center/cover no-repeat;
+    url("../assets/hero.jpg") center/cover no-repeat;
   transform: scale(1.08);
   animation: kenburns 22s ease-in-out infinite alternate;
 }
