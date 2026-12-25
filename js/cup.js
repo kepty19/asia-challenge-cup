@@ -198,9 +198,14 @@ function buildModel(raw) {
   return { ...raw, teams, tournaments };
 }
 
+function isPendingTeam(team) {
+  const name = String(team?.name || "").trim();
+  return !name || name === "出場チーム未定";
+}
+
 function categoryTeams(model, tournamentId, category) {
   return model.dataTeams
-    .filter((team) => team.tournament_id === tournamentId && team.category === category)
+    .filter((team) => team.tournament_id === tournamentId && team.category === category && !isPendingTeam(team))
     .sort((a, b) => a.block.localeCompare(b.block) || Number(a.slot) - Number(b.slot));
 }
 
