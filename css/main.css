@@ -1092,6 +1092,21 @@ h2.display span { color: var(--rose); font-style: italic; font-family: var(--ser
   flex-direction: column;
   transition: transform .25s ease, border-color .25s ease, background .25s ease;
 }
+.event-logo {
+  width: 84px;
+  height: 84px;
+  margin-bottom: 16px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid rgba(36, 25, 16, .08);
+  display: grid;
+  place-items: center;
+}
+.event-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
 .event-card:hover {
   transform: translateY(-4px);
   border-color: #5c4033;
@@ -1142,6 +1157,21 @@ h2.display span { color: var(--rose); font-style: italic; font-family: var(--ser
 .tourney-head p { color: var(--muted); margin-top: 6px; }
 body[data-page="cup"] { scroll-padding-top: 168px; }
 .hub-hero h1 { max-width: 16em; }
+.hub-hero-brand {
+  width: 112px;
+  height: 112px;
+  margin: 0 0 18px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid rgba(36, 25, 16, .08);
+  display: grid;
+  place-items: center;
+}
+.hub-hero-brand img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
 .hub-shell { padding-top: 0; }
 .hub-panel .lede { max-width: 34em; text-wrap: pretty; }
 .hub-tabs {
@@ -1211,15 +1241,22 @@ body[data-page="cup"] { scroll-padding-top: 168px; }
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: #f4efe6;
+  background: #fff;
   color: #5c4033;
   display: grid;
   place-items: center;
   overflow: hidden;
   flex: 0 0 auto;
   font-size: 12px;
+  border: 1px solid rgba(36, 25, 16, .08);
 }
-.team-logo img, .mini-logo img, .side-team img { width: 100%; height: 100%; object-fit: contain; }
+.team-logo img, .mini-logo img, .side-team img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+  padding: 4px;
+}
 .team-country { color: #e4c9a4; font-size: 12px; letter-spacing: .12em; }
 .block-grid { grid-template-columns: 1fr; }
 .block-card { padding: 22px; min-width: 0; max-width: 100%; }
@@ -1264,6 +1301,20 @@ th:nth-child(2), td:nth-child(2) { text-align: left; white-space: normal; }
 .points-block { margin-top: 18px; }
 .partner-cards { grid-template-columns: repeat(3, 1fr); margin-top: 36px; }
 .partner-cards article { padding: 22px; min-height: 110px; }
+.partner-logo {
+  display: grid;
+  place-items: center;
+  height: 96px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid rgba(36, 25, 16, .08);
+}
+.partner-logo img {
+  max-width: 100%;
+  max-height: 72px;
+  object-fit: contain;
+}
 .note { margin-top: 28px; color: var(--muted); }
 .note a { text-decoration: underline; }
 body[data-page="message"] .letter { margin-left: 0; margin-right: 0; }
@@ -1445,7 +1496,7 @@ h2.display {
 .partner-cards article {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   min-height: 124px;
   padding: 24px 22px;
 }

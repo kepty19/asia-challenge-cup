@@ -17,6 +17,37 @@ const state = {
 };
 
 const HUB_TABS = ["overview", "greeting", "partners", "data"];
+const CLUB_LOGOS = {
+  "ヴィッセル神戸": "assets/logos/clubs/vissel-kobe.png",
+  "Elite FC": "assets/logos/clubs/elite-fc.png",
+  "Tiida Football School": "assets/logos/clubs/tiida-football-school.jpg",
+  "FC玉島": "assets/logos/clubs/fc-tamashima.jpg",
+  "One kyushu": "assets/logos/clubs/one-kyushu.png",
+  "エスペランサ熊本": "assets/logos/clubs/esperanza-kumamoto.jpg",
+  "Cilie Sports Club": "assets/logos/clubs/cilie-sports-club.jpg",
+  "NK Academy": "assets/logos/clubs/nk-academy.png",
+  "Felizzi Football Academy": "assets/logos/clubs/felizzi-football-academy.jpg",
+  "POWERGOAL FG": "assets/logos/clubs/powergoal-fg.jpg",
+  "Global Athlete Pathways": "assets/logos/clubs/global-athlete-pathways.jpg",
+  "セレッソ大阪": "assets/logos/clubs/cerezo-osaka.gif",
+  "京都サンガ": "assets/logos/clubs/kyoto-sanga.jpeg",
+  "CA愛知": "assets/logos/clubs/ca-aichi.jpg",
+  "アルティスタ浅間": "assets/logos/clubs/artista-asama.jpeg",
+  "泉佐野JFC": "assets/logos/clubs/izumisano-jfc.png",
+  "ガイナーレ鳥取": "assets/logos/clubs/gainare-tottori.jpg",
+  "JJC": "assets/logos/clubs/jjc.jpg",
+  "BVB International Academy": "assets/logos/clubs/bvb.jpg",
+  "Port Fc Academy": "assets/logos/clubs/port-fc-academy.jpg",
+  "YUKI FOOTBALL ACADEMY BKK": "assets/logos/clubs/yuki-football-academy.png",
+  "YUKI FOOTBALL ACADEMY JAPAN": "assets/logos/clubs/yuki-football-academy.png",
+  "SINGSIKUL": "assets/logos/clubs/singsikul.jpg",
+  "YOICHIRO DREAM PROJECT": "assets/logos/clubs/yoichiro-dream-project.jpg",
+  "JAPAN NEXT HEROES": "assets/logos/clubs/japan-next-heroes.jpg"
+};
+const TOURNEY_LOGOS = {
+  JP2027: "assets/logos/clubs/tournament-japan.png",
+  TH2027: "assets/logos/clubs/tournament-thailand.jpg"
+};
 const TOURNEY_FALLBACK = {
   JP2027: {
     kicker: "Japan 2027",
@@ -94,10 +125,16 @@ function initials(name) {
   return clean.slice(0, 2) || "—";
 }
 
+function logoSrc(team) {
+  if (team?.logo_url) return team.logo_url;
+  return CLUB_LOGOS[team?.name] || "";
+}
+
 function logoMarkup(team) {
   const name = localizeTeamField(team, "name");
-  if (team?.logo_url) {
-    return `<img src="${escapeHtml(team.logo_url)}" alt="${escapeHtml(name)}">`;
+  const src = logoSrc(team);
+  if (src) {
+    return `<img src="${escapeHtml(src)}" alt="${escapeHtml(name)}">`;
   }
   return `<span>${escapeHtml(initials(name))}</span>`;
 }
@@ -534,6 +571,7 @@ function renderResults(model) {
           const team = row.team_id ? model.teams.get(row.team_id) : resolved?.team;
           return `<li>
             <b>${escapeHtml(row.rank)}</b>
+            ${team ? `<span class="mini-logo">${logoMarkup(team)}</span>` : ""}
             <div>
               <strong>${escapeHtml(localizeLabel(row.label))}</strong>
               <span>${escapeHtml(localizeTeamField(team, "name") || localizeLabel(row.source))}</span>
@@ -554,7 +592,7 @@ function renderResults(model) {
                 ${(group.complete ? rankRows(group.rows) : group.rows).map((row) => `
                   <tr>
                     <td>${row.rank || ""}</td>
-                    <td>${escapeHtml(localizeTeamField(row.team, "name") || tx("data.tbd", "未定"))}</td>
+                    <td class="club-cell"><span class="mini-logo">${logoMarkup(row.team)}</span>${escapeHtml(localizeTeamField(row.team, "name") || tx("data.tbd", "未定"))}</td>
                     <td>${statText(row, "pts")}</td>
                     <td>${statText(row, "gd")}</td>
                   </tr>
@@ -595,7 +633,12 @@ function renderHub(model) {
   const nameNode = document.querySelector("[data-tourney-name]");
   const metaNode = document.querySelector("[data-tourney-meta]");
   const kickerNode = document.querySelector("[data-tourney-kicker]");
+  const logoNode = document.querySelector("[data-tourney-logo]");
   if (nameNode) nameNode.textContent = tournament?.name_ja || fallback.name;
+  if (logoNode) {
+    logoNode.src = TOURNEY_LOGOS[state.tournamentId] || TOURNEY_LOGOS.JP2027;
+    logoNode.alt = tournament?.name_ja || fallback.name;
+  }
   if (metaNode) {
     const lang = window.CILIE_I18N?.getLang() || "ja";
     metaNode.textContent = lang === "ja"
@@ -715,6 +758,7 @@ async function loadHomeTournaments() {
     const tournaments = await fetchSheet(SHEETS.tournaments);
     mount.innerHTML = tournaments.map((item) => `
       <a class="event-card" href="cup.html?tour=${encodeURIComponent(item.tournament_id)}">
+        <div class="event-logo"><img src="${escapeHtml(TOURNEY_LOGOS[item.tournament_id] || TOURNEY_LOGOS.JP2027)}" alt="${escapeHtml(item.name_ja)}"></div>
         <small>${escapeHtml(tx(item.tournament_id === "TH2027" ? "home.th.meta" : "home.jp.meta", `${item.tournament_id === "TH2027" ? "Thailand" : "Japan"} · ${item.dates}`))}</small>
         <h3>${escapeHtml(item.name_ja)}</h3>
         <p>${escapeHtml(tx(item.tournament_id === "TH2027" ? "home.th.detail" : "home.jp.detail", `${item.venue} · ${item.team_count}チーム · ${item.categories}`))}</p>
