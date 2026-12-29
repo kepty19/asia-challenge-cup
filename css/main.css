@@ -1327,7 +1327,8 @@ body[data-page="cup"] { scroll-padding-top: 120px; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th, td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: center; white-space: nowrap; }
 th:nth-child(2), td:nth-child(2) { text-align: left; white-space: normal; }
-.club-cell { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.club-cell { min-width: 0; vertical-align: middle; }
+.club-cell-inner { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .club-name { min-width: 0; overflow-wrap: anywhere; }
 .mini-logo, .mini-logo span { width: 28px; height: 28px; padding: 3px; }
 .fixture-list { margin-top: 16px; display: grid; gap: 8px; }
@@ -1337,6 +1338,16 @@ th:nth-child(2), td:nth-child(2) { text-align: left; white-space: normal; }
   gap: 12px;
   align-items: center;
   font-size: 14px;
+}
+.fixture.has-time {
+  grid-template-columns: 118px minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.fixture time {
+  font-family: var(--ui);
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--gold);
+  white-space: nowrap;
 }
 .fixture span:last-child { text-align: right; }
 .bracket-block { margin-top: 28px; }
@@ -1545,14 +1556,13 @@ body[data-page="message"] .letter { margin-left: 0; margin-right: 0; }
     margin-bottom: 2px;
   }
   .block-card td.club-cell, .points-block td.club-cell {
-    display: flex;
+    display: block;
     white-space: normal;
-    gap: 8px;
     min-width: 0;
     line-height: 1.35;
     font-size: 13px;
-    align-items: center;
   }
+  .club-cell-inner { gap: 8px; }
   .club-cell .mini-logo, .club-cell .mini-logo span { width: 24px; height: 24px; flex: 0 0 24px; }
   .club-name { flex: 1; min-width: 0; }
   .fixture {
@@ -1561,6 +1571,13 @@ body[data-page="message"] .letter { margin-left: 0; margin-right: 0; }
     text-align: left;
     font-size: 12px;
     line-height: 1.4;
+  }
+  .fixture.has-time {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .fixture.has-time time {
+    grid-column: 1 / -1;
+    text-align: center;
   }
   .fixture span { min-width: 0; overflow-wrap: anywhere; }
   .fixture span:last-child { text-align: right; }

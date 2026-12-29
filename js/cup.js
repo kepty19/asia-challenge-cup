@@ -23,6 +23,10 @@ const CLUB_LOGOS = {
   "Tiida Football School": "assets/logos/clubs/tiida-football-school.jpg",
   "FC玉島": "assets/logos/clubs/fc-tamashima.jpg",
   "One kyushu": "assets/logos/clubs/one-kyushu.png",
+  "One Kyushu": "assets/logos/clubs/one-kyushu.png",
+  "Barbara（Elite）": "assets/logos/clubs/elite-fc.png",
+  "Mickey（Sydney）": "assets/logos/clubs/global-athlete-pathways.jpg",
+  "Nicolas（Canberra）": "assets/logos/clubs/felizzi-football-academy.jpg",
   "エスペランサ熊本": "assets/logos/clubs/esperanza-kumamoto.jpg",
   "Cilie Sports Club": "assets/logos/clubs/cilie-sports-club.jpg",
   "NK Academy": "assets/logos/clubs/nk-academy.png",
@@ -61,6 +65,131 @@ const TOURNEY_FALLBACK = {
     meta: "2027年2月13日–14日  ·  Rugby School Pattaya"
   }
 };
+
+const JP_TIMES = [
+  "09:00〜09:20",
+  "09:30〜09:50",
+  "10:00〜10:20",
+  "10:30〜10:50",
+  "11:00〜11:20",
+  "11:30〜11:50",
+  "12:00〜12:20",
+  "12:30〜12:50",
+  "13:00〜13:20",
+  "13:30〜13:50",
+  "14:00〜14:20",
+  "14:30〜14:50",
+  "15:00〜15:20",
+  "15:30〜15:50",
+  "16:00〜16:20"
+];
+const JP_PAIRS = [
+  [1, 2], [3, 4], [5, 6],
+  [1, 3], [2, 4],
+  [1, 4], [1, 5], [1, 6],
+  [2, 3], [2, 5], [2, 6],
+  [3, 5], [3, 6],
+  [4, 5], [4, 6]
+];
+const JP_DRAW = {
+  U10: {
+    A: [
+      { name: "One Kyushu", country: "日本", country_code: "JP", message: "OneKyushuは、即席チームとなります。スカウトされた選手が参加させていただきます。九州全土から集まったチームなので、思いっきり楽しんで強豪チームにチャレンジしてみます。宜しくお願いします。" },
+      { name: "Cilie Sports Club", country: "タイ", country_code: "TH", message: "2014年よりタイを拠点に活動し、選手育成をはじめ、国際大会の企画やサッカー留学の受け入れにも取り組んでいます。今大会には、タイでの活動を通じて交流が生まれた日本人選手との合同チームで参加します。" },
+      { name: "Mickey（Sydney）", country: "オーストラリア", country_code: "AU", message: "シドニーを拠点とするGAPは、世界各国の才能ある選手たちに、国境を越えた挑戦と成長の機会を提供する国際的なサッカー育成団体です。" },
+      { name: "ヴィッセル神戸", country: "日本", country_code: "JP", message: "ヴィッセル神戸U-10です。自分たちが展開したいゲームモデルに対しシチュエーションに応じたタスクを用いて、意図を伴った戦術行動や具体的なプレー方法を確立することを目指しています。普段対戦することのない海外のチームとの試合・交流の機会を無駄にせず、大会を通じて今まで積み重ねてきたものを存分に発揮して成長できるよう努力します。" },
+      { name: "ハピネス（愛知）", country: "日本", country_code: "JP", message: "" },
+      { name: "Tiida Football School", country: "日本", country_code: "JP", message: "Tiida Football Schoolは、大阪を拠点に「太陽のように、一人ひとりが輝ける」ことを大切に活動しています。今大会は沖縄から参加するメンバーも加わり、大阪と沖縄の仲間が一つのチームとして戦います。最後の笛が鳴るまで全員でチバリヨー！" }
+    ],
+    B: [
+      { name: "エスペランサ熊本", country: "日本", country_code: "JP", message: "このような素晴らしい大会に参戦するのが初めてとなります。熊本地震で思うように活動出来ませんでしたが、他県や海外チームとのレベル差を知り、この大会で成長できるよう頑張ります。" },
+      { name: "セレッソ大阪", country: "日本", country_code: "JP", message: "セレッソ大阪アカデミーは常に世界を見据え、クラブ理念である『SAKURA SPECTACLE』を体現できる選手の育成を目指しています。今大会でも学びと成長を求めて全力で戦います。" },
+      { name: "Barbara（Elite）", country: "オーストラリア", country_code: "AU", message: "Elite FCは、質の高い指導、選手の成長につながる育成環境、そして競技機会の提供に力を注ぐサッカー育成クラブです。今回、U10チームは日本へ遠征し、強豪アカデミーとの対戦を通じて、貴重な国際経験を積むことを目指しています。" },
+      { name: "京都サンガ", country: "日本", country_code: "JP", message: "京都サンガF.C. SPコースは、セレクションを通過したU-9～12の選手で構成されています。「止める」・「蹴る」・「運ぶ」の前段階における「認知」・「判断」・「決断」・「実行」を大切に活動しています。" },
+      { name: "CA愛知", country: "日本", country_code: "JP", message: "愛知県名古屋地区所属のCA愛知です。クラブDNAは「経験ある子どもの育成」。ワンランク上のサッカーライフを提供し、世界で戦える選手を育てることを目指しています。" },
+      { name: "デスパシオ", country: "日本", country_code: "JP", message: "" }
+    ]
+  },
+  U12: {
+    A: [
+      { name: "泉佐野JFC", country: "日本", country_code: "JP", message: "2027年でチーム創立50年を迎えます。大阪南地域で活動しているジュニアフットボールチームです。今大会も、日本チームとして良いゲームが出来る様、頑張りたいと思います。" },
+      { name: "CA愛知", country: "日本", country_code: "JP", message: "愛知県名古屋地区所属のCA愛知です。クラブDNAは「経験ある子どもの育成」。ワンランク上のサッカーライフを提供し、世界で戦える選手を育てることを目指しています。" },
+      { name: "French guy（Sydney）", country: "オーストラリア", country_code: "AU", message: "" },
+      { name: "Nicolas（Canberra）", country: "オーストラリア", country_code: "AU", message: "Felizzi Football Academyは、2024年にオーストラリアのキャンベラで設立されました。若い選手たちのサッカースキルと自信を育み、サッカーへの情熱を深めることを目的としています。" },
+      { name: "Cilie Sports Club", country: "タイ", country_code: "TH", message: "2014年よりタイを拠点に活動し、選手育成をはじめ、国際大会の企画やサッカー留学の受け入れにも取り組んでいます。今大会には、タイでの活動を通じて交流が生まれた日本人選手との合同チームで参加します。" },
+      { name: "ガイナーレ鳥取", country: "日本", country_code: "JP", message: "ガイナーレ鳥取スキルアップクラスに通う選手たちで結成されたチームです。自分で考え、判断し、チャレンジすることを大切に活動しています。" }
+    ],
+    B: [
+      { name: "NK Academy", country: "タイ", country_code: "TH", message: "NK Academyは、サッカーの技術向上とともに、規律、責任感、協調性、他者を尊重する心を育むタイの育成アカデミーです。タイの誇りを胸に、ピッチ内外で全力を尽くします。" },
+      { name: "京都サンガ", country: "日本", country_code: "JP", message: "京都サンガF.C. SPコースは、セレクションを通過したU-9～12の選手で構成されています。「止める」・「蹴る」・「運ぶ」の前段階における「認知」・「判断」・「決断」・「実行」を大切に活動しています。" },
+      { name: "Mickey（Sydney）", country: "オーストラリア", country_code: "AU", message: "シドニーを拠点とするGAPは、世界各国の才能ある選手たちに、国境を越えた挑戦と成長の機会を提供する国際的なサッカー育成団体です。" },
+      { name: "Tiida Football School", country: "日本", country_code: "JP", message: "Tiida Football Schoolは、大阪を拠点に「太陽のように、一人ひとりが輝ける」ことを大切に活動しています。今大会は沖縄から参加するメンバーも加わり、大阪と沖縄の仲間が一つのチームとして戦います。最後の笛が鳴るまで全員でチバリヨー！" },
+      { name: "アルティスタ浅間", country: "日本", country_code: "JP", message: "長野県の小諸市を拠点に活動しているアルティスタ浅間U-12です。県域、国を越えての交流を楽しみながら、チャレンジ精神で粘り強く闘いたいと思います！" },
+      { name: "ハピネス（愛知）", country: "日本", country_code: "JP", message: "" }
+    ]
+  }
+};
+
+function jpTeamId(category, block, slot) {
+  const index = (block === "A" ? 0 : 6) + Number(slot);
+  return `JP-${category}-${String(index).padStart(2, "0")}`;
+}
+
+function applyJapanDraw(model) {
+  const teams = model.dataTeams.filter((team) => team.tournament_id !== "JP2027");
+  const groups = model.groups.filter((row) => row.tournament_id !== "JP2027");
+  const matches = model.matches.filter((row) => row.tournament_id !== "JP2027");
+  const scoreById = new Map(model.matches.filter((row) => row.tournament_id === "JP2027").map((row) => [row.match_id, row]));
+  let matchNo = 1;
+  ["U10", "U12"].forEach((category) => {
+    ["A", "B"].forEach((block) => {
+      JP_DRAW[category][block].forEach((team, index) => {
+        const slot = String(index + 1);
+        const team_id = jpTeamId(category, block, slot);
+        teams.push({
+          team_id,
+          tournament_id: "JP2027",
+          category,
+          name: team.name,
+          country: team.country,
+          country_code: team.country_code,
+          logo_url: "",
+          message: team.message,
+          block,
+          slot,
+          status: "確定"
+        });
+        groups.push({ tournament_id: "JP2027", category, block, slot, team_id });
+      });
+    });
+    JP_PAIRS.forEach((pair, index) => {
+      ["A", "B"].forEach((block) => {
+        const match_id = `JP-${String(matchNo).padStart(3, "0")}`;
+        const previous = scoreById.get(match_id);
+        matches.push({
+          match_id,
+          tournament_id: "JP2027",
+          category,
+          stage: "group",
+          block,
+          round: String(index + 1),
+          time: JP_TIMES[index],
+          home_slot: String(pair[0]),
+          away_slot: String(pair[1]),
+          home_team_id: jpTeamId(category, block, pair[0]),
+          away_team_id: jpTeamId(category, block, pair[1]),
+          home_score: previous?.home_score || "",
+          away_score: previous?.away_score || ""
+        });
+        matchNo += 1;
+      });
+    });
+  });
+  model.dataTeams = teams;
+  model.teams = teamMap(teams);
+  model.groups = groups;
+  model.matches = matches;
+}
 
 function parseCsv(text) {
   const rows = [];
@@ -222,7 +351,9 @@ function categoryGroups(model, tournamentId, category) {
 }
 
 function categoryMatches(model, tournamentId, category) {
-  return model.matches.filter((row) => row.tournament_id === tournamentId && row.category === category);
+  return model.matches
+    .filter((row) => row.tournament_id === tournamentId && row.category === category)
+    .sort((a, b) => String(a.time || "").localeCompare(String(b.time || "")) || Number(a.round || 0) - Number(b.round || 0) || String(a.block || "").localeCompare(String(b.block || "")));
 }
 
 function standingsFor(model, tournamentId, category) {
@@ -524,7 +655,7 @@ function renderGroups(model) {
             ${group.rows.map((row) => `
               <tr>
                 <td>${row.rank || ""}</td>
-                <td class="club-cell"><span class="mini-logo">${logoMarkup(row.team)}</span><span class="club-name">${escapeHtml(localizeTeamField(row.team, "name") || tx("data.tbd", "未定"))}</span></td>
+                <td class="club-cell"><div class="club-cell-inner"><span class="mini-logo">${logoMarkup(row.team)}</span><span class="club-name">${escapeHtml(localizeTeamField(row.team, "name") || tx("data.tbd", "未定"))}</span></div></td>
                 <td class="stat" data-label="${tx("data.p", "試")}">${statText(row, "played")}</td>
                 <td class="stat" data-label="${tx("data.w", "勝")}">${statText(row, "won")}</td>
                 <td class="stat" data-label="${tx("data.d", "分")}">${statText(row, "drawn")}</td>
@@ -544,7 +675,9 @@ function renderGroups(model) {
           const away = model.teams.get(match.away_team_id);
           const hs = scoreOf(match.home_score);
           const as = scoreOf(match.away_score);
-          return `<div class="fixture">
+          const time = String(match.time || "").trim();
+          return `<div class="fixture${time ? " has-time" : ""}">
+            ${time ? `<time>${escapeHtml(time)}</time>` : ""}
             <span>${escapeHtml(localizeTeamField(home, "name") || match.home_team_id)}</span>
             <b>${hs == null && as == null ? "—" : `${scoreText(hs)} - ${scoreText(as)}`}</b>
             <span>${escapeHtml(localizeTeamField(away, "name") || match.away_team_id)}</span>
@@ -610,7 +743,7 @@ function renderResults(model) {
                 ${(group.complete ? rankRows(group.rows) : group.rows).map((row) => `
                   <tr>
                     <td>${row.rank || ""}</td>
-                    <td class="club-cell"><span class="mini-logo">${logoMarkup(row.team)}</span><span class="club-name">${escapeHtml(localizeTeamField(row.team, "name") || tx("data.tbd", "未定"))}</span></td>
+                    <td class="club-cell"><div class="club-cell-inner"><span class="mini-logo">${logoMarkup(row.team)}</span><span class="club-name">${escapeHtml(localizeTeamField(row.team, "name") || tx("data.tbd", "未定"))}</span></div></td>
                     <td class="stat" data-label="${tx("data.pts", "勝点")}">${statText(row, "pts")}</td>
                     <td class="stat" data-label="${tx("data.gd", "得失")}">${statText(row, "gd")}</td>
                   </tr>
@@ -779,6 +912,7 @@ async function loadCup() {
       knockout,
       rankings
     };
+    applyJapanDraw(model);
     state.data = model;
     bindCupPage(model);
     renderCup(model);
