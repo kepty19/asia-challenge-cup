@@ -524,15 +524,15 @@ function renderGroups(model) {
             ${group.rows.map((row) => `
               <tr>
                 <td>${row.rank || ""}</td>
-                <td class="club-cell"><span class="mini-logo">${logoMarkup(row.team)}</span>${escapeHtml(localizeTeamField(row.team, "name") || tx("data.tbd", "未定"))}</td>
-                <td>${statText(row, "played")}</td>
-                <td>${statText(row, "won")}</td>
-                <td>${statText(row, "drawn")}</td>
-                <td>${statText(row, "lost")}</td>
-                <td>${statText(row, "gf")}</td>
-                <td>${statText(row, "ga")}</td>
-                <td>${statText(row, "gd")}</td>
-                <td>${statText(row, "pts")}</td>
+                <td class="club-cell"><span class="mini-logo">${logoMarkup(row.team)}</span><span class="club-name">${escapeHtml(localizeTeamField(row.team, "name") || tx("data.tbd", "未定"))}</span></td>
+                <td class="stat" data-label="${tx("data.p", "試")}">${statText(row, "played")}</td>
+                <td class="stat" data-label="${tx("data.w", "勝")}">${statText(row, "won")}</td>
+                <td class="stat" data-label="${tx("data.d", "分")}">${statText(row, "drawn")}</td>
+                <td class="stat" data-label="${tx("data.l", "負")}">${statText(row, "lost")}</td>
+                <td class="stat" data-label="${tx("data.gf", "得")}">${statText(row, "gf")}</td>
+                <td class="stat" data-label="${tx("data.ga", "失")}">${statText(row, "ga")}</td>
+                <td class="stat" data-label="${tx("data.gd", "差")}">${statText(row, "gd")}</td>
+                <td class="stat" data-label="${tx("data.pts", "勝点")}">${statText(row, "pts")}</td>
               </tr>
             `).join("")}
           </tbody>
@@ -610,9 +610,9 @@ function renderResults(model) {
                 ${(group.complete ? rankRows(group.rows) : group.rows).map((row) => `
                   <tr>
                     <td>${row.rank || ""}</td>
-                    <td class="club-cell"><span class="mini-logo">${logoMarkup(row.team)}</span>${escapeHtml(localizeTeamField(row.team, "name") || tx("data.tbd", "未定"))}</td>
-                    <td>${statText(row, "pts")}</td>
-                    <td>${statText(row, "gd")}</td>
+                    <td class="club-cell"><span class="mini-logo">${logoMarkup(row.team)}</span><span class="club-name">${escapeHtml(localizeTeamField(row.team, "name") || tx("data.tbd", "未定"))}</span></td>
+                    <td class="stat" data-label="${tx("data.pts", "勝点")}">${statText(row, "pts")}</td>
+                    <td class="stat" data-label="${tx("data.gd", "得失")}">${statText(row, "gd")}</td>
                   </tr>
                 `).join("")}
               </tbody>
