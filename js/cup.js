@@ -27,6 +27,7 @@ const CLUB_LOGOS = {
   "Barbara（Elite）": "assets/logos/clubs/elite-fc.png",
   "Mickey（Sydney）": "assets/logos/clubs/global-athlete-pathways.jpg",
   "Nicolas（Canberra）": "assets/logos/clubs/felizzi-football-academy.jpg",
+  "HAPPINESS": "assets/logos/clubs/happiness.jpg",
   "エスペランサ熊本": "assets/logos/clubs/esperanza-kumamoto.jpg",
   "Cilie Sports Club": "assets/logos/clubs/cilie-sports-club.jpg",
   "NK Academy": "assets/logos/clubs/nk-academy.png",
@@ -98,7 +99,7 @@ const JP_DRAW = {
       { name: "Cilie Sports Club", country: "タイ", country_code: "TH", message: "2014年よりタイを拠点に活動し、選手育成をはじめ、国際大会の企画やサッカー留学の受け入れにも取り組んでいます。今大会には、タイでの活動を通じて交流が生まれた日本人選手との合同チームで参加します。" },
       { name: "Mickey（Sydney）", country: "オーストラリア", country_code: "AU", message: "シドニーを拠点とするGAPは、世界各国の才能ある選手たちに、国境を越えた挑戦と成長の機会を提供する国際的なサッカー育成団体です。" },
       { name: "ヴィッセル神戸", country: "日本", country_code: "JP", message: "ヴィッセル神戸U-10です。自分たちが展開したいゲームモデルに対しシチュエーションに応じたタスクを用いて、意図を伴った戦術行動や具体的なプレー方法を確立することを目指しています。普段対戦することのない海外のチームとの試合・交流の機会を無駄にせず、大会を通じて今まで積み重ねてきたものを存分に発揮して成長できるよう努力します。" },
-      { name: "ハピネス（愛知）", country: "日本", country_code: "JP", message: "" },
+      { name: "HAPPINESS", country: "日本", country_code: "JP", message: "", hideIntro: true },
       { name: "Tiida Football School", country: "日本", country_code: "JP", message: "Tiida Football Schoolは、大阪を拠点に「太陽のように、一人ひとりが輝ける」ことを大切に活動しています。今大会は沖縄から参加するメンバーも加わり、大阪と沖縄の仲間が一つのチームとして戦います。最後の笛が鳴るまで全員でチバリヨー！" }
     ],
     B: [
@@ -125,7 +126,7 @@ const JP_DRAW = {
       { name: "Mickey（Sydney）", country: "オーストラリア", country_code: "AU", message: "シドニーを拠点とするGAPは、世界各国の才能ある選手たちに、国境を越えた挑戦と成長の機会を提供する国際的なサッカー育成団体です。" },
       { name: "Tiida Football School", country: "日本", country_code: "JP", message: "Tiida Football Schoolは、大阪を拠点に「太陽のように、一人ひとりが輝ける」ことを大切に活動しています。今大会は沖縄から参加するメンバーも加わり、大阪と沖縄の仲間が一つのチームとして戦います。最後の笛が鳴るまで全員でチバリヨー！" },
       { name: "アルティスタ浅間", country: "日本", country_code: "JP", message: "長野県の小諸市を拠点に活動しているアルティスタ浅間U-12です。県域、国を越えての交流を楽しみながら、チャレンジ精神で粘り強く闘いたいと思います！" },
-      { name: "ハピネス（愛知）", country: "日本", country_code: "JP", message: "" }
+      { name: "HAPPINESS", country: "日本", country_code: "JP", message: "", hideIntro: true }
     ]
   }
 };
@@ -155,6 +156,7 @@ function applyJapanDraw(model) {
           country_code: team.country_code,
           logo_url: "",
           message: team.message,
+          hideIntro: team.hideIntro ? "1" : "",
           block,
           slot,
           status: "確定"
@@ -334,7 +336,7 @@ function isPendingTeam(team) {
 
 function categoryTeams(model, tournamentId, category) {
   return model.dataTeams
-    .filter((team) => team.tournament_id === tournamentId && team.category === category && !isPendingTeam(team))
+    .filter((team) => team.tournament_id === tournamentId && team.category === category && !isPendingTeam(team) && team.hideIntro !== "1")
     .sort((a, b) => a.block.localeCompare(b.block) || Number(a.slot) - Number(b.slot));
 }
 

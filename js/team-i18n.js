@@ -16,8 +16,8 @@ const TEAM_I18N = {
     th: { name: "วิสเซล โกเบ", message: "พวกเราคือวิสเซล โกเบ รุ่น U-10 เรามุ่งสร้างการเล่นเชิงแท็กติกและวิธีเล่นที่ชัดเจนอย่างมีเจตนา โดยใช้ภารกิจที่เหมาะกับแต่ละสถานการณ์ตามรูปแบบเกมที่เราต้องการ เราจะไม่ปล่อยโอกาสลงแข่งและแลกเปลี่ยนกับทีมต่างประเทศที่ปกติไม่ได้พบกัน และจะทุ่มเทแสดงสิ่งที่สั่งสมมาเพื่อเติบโตผ่านการแข่งขันนี้" }
   },
   "JP-U10-05": {
-    en: { name: "Happiness (Aichi)", message: "" },
-    th: { name: "ฮับปิเนส (ไอจิ)", message: "" }
+    en: { name: "HAPPINESS", message: "" },
+    th: { name: "HAPPINESS", message: "" }
   },
   "JP-U10-06": {
     en: { name: "Tiida Football School", message: "Tiida Football School is based in Osaka and values the idea that each person can shine like the sun. Members joining from Okinawa will also take part, and Osaka and Okinawa teammates will fight as one team. Chibariyo together until the final whistle!" },
@@ -92,8 +92,8 @@ const TEAM_I18N = {
     th: { name: "อาร์ทิสต้า อาซามะ", message: "พวกเราคือ Artista Asama U-12 ที่มีฐานที่เมืองโคโมโระ จังหวัดนากาโนะ เราอยากเพลิดเพลินกับการแลกเปลี่ยนข้ามจังหวัดและประเทศ และสู้ด้วยใจท้าทายอย่างไม่ย่อท้อ!" }
   },
   "JP-U12-12": {
-    en: { name: "Happiness (Aichi)", message: "" },
-    th: { name: "ฮับปิเนส (ไอจิ)", message: "" }
+    en: { name: "HAPPINESS", message: "" },
+    th: { name: "HAPPINESS", message: "" }
   },
   "TH-U10-01": {
     en: {
