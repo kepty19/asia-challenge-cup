@@ -87,12 +87,11 @@ const JP_TIMES = [
   "16:00〜16:20"
 ];
 const JP_PAIRS = [
-  [1, 2], [3, 4], [5, 6],
-  [1, 3], [2, 4],
-  [1, 4], [1, 5], [1, 6],
-  [2, 3], [2, 5], [2, 6],
-  [3, 5], [3, 6],
-  [4, 5], [4, 6]
+  [1, 6], [2, 5], [3, 4],
+  [5, 6], [1, 4], [2, 3],
+  [4, 6], [3, 5], [1, 2],
+  [3, 6], [2, 4], [1, 5],
+  [2, 6], [1, 3], [4, 5]
 ];
 const JP_DRAW = {
   U10: {
@@ -725,7 +724,6 @@ function renderResults(model) {
   const standings = standingsFor(model, state.tournamentId, state.category);
   const knockout = knockoutResults(model, state.tournamentId, state.category, standings);
   const rankingRows = model.rankings.filter((row) => row.tournament_id === state.tournamentId && row.category === state.category);
-  const pointsReady = standings.some((group) => group.rows.some((row) => row.hasScore));
   return `
     <section class="result-panel">
       <h3>${tx("data.finalRank", "最終順位")}</h3>
@@ -766,7 +764,6 @@ function renderResults(model) {
           </div>
         </div>
       `).join("")}
-      ${pointsReady ? "" : `<p class="muted">${tx("data.pointsWait", "予選のスコアが入ると、勝ち点と順位をここに集計します。")}</p>`}
     </section>
   `;
 }
