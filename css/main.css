@@ -1158,6 +1158,10 @@ h2.display span { color: var(--rose); font-style: italic; font-family: var(--ser
 .switch-row button small { display: block; color: var(--gold); letter-spacing: .16em; font-size: 10px; }
 .switch-row button.is-on { background: #5c4033; color: #f8f1e7; border-color: #5c4033; }
 .switch-row.compact button { padding: 10px 14px; }
+.switch-row button:disabled {
+  opacity: .42;
+  cursor: default;
+}
 .switch-row.stage-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1288,7 +1292,7 @@ body[data-page="cup"] { scroll-padding-top: 120px; }
   background: #fff;
   border: 1px solid rgba(248, 241, 231, .4);
 }
-.team-card p { padding: 16px 18px 18px; }
+.team-card p { padding: 16px 18px 18px; white-space: pre-line; }
 .team-logo, .mini-logo, .side-team img, .side-team span {
   width: 48px;
   height: 48px;

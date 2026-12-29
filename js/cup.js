@@ -10,7 +10,8 @@ const SHEETS = {
 
 const state = {
   tournamentId: "JP2027",
-  category: "U10",
+  category: "All",
+  ageCategory: "U10",
   stage: "teams",
   hubTab: "overview",
   data: null
@@ -28,6 +29,7 @@ const CLUB_LOGOS = {
   "Mickey（Sydney）": "assets/logos/clubs/global-athlete-pathways.jpg",
   "Nicolas（Canberra）": "assets/logos/clubs/felizzi-football-academy.jpg",
   "HAPPINESS": "assets/logos/clubs/happiness.jpg",
+  "デスパシオ": "assets/logos/clubs/despacio.jpg",
   "エスペランサ熊本": "assets/logos/clubs/esperanza-kumamoto.jpg",
   "Cilie Sports Club": "assets/logos/clubs/cilie-sports-club.jpg",
   "NK Academy": "assets/logos/clubs/nk-academy.png",
@@ -108,7 +110,7 @@ const JP_DRAW = {
       { name: "Barbara（Elite）", country: "オーストラリア", country_code: "AU", message: "Elite FCは、質の高い指導、選手の成長につながる育成環境、そして競技機会の提供に力を注ぐサッカー育成クラブです。今回、U10チームは日本へ遠征し、強豪アカデミーとの対戦を通じて、貴重な国際経験を積むことを目指しています。" },
       { name: "京都サンガ", country: "日本", country_code: "JP", message: "京都サンガF.C. SPコースは、セレクションを通過したU-9～12の選手で構成されています。「止める」・「蹴る」・「運ぶ」の前段階における「認知」・「判断」・「決断」・「実行」を大切に活動しています。" },
       { name: "CA愛知", country: "日本", country_code: "JP", message: "愛知県名古屋地区所属のCA愛知です。クラブDNAは「経験ある子どもの育成」。ワンランク上のサッカーライフを提供し、世界で戦える選手を育てることを目指しています。" },
-      { name: "デスパシオ", country: "日本", country_code: "JP", message: "" }
+      { name: "デスパシオ", country: "日本", country_code: "JP", message: "広島県を拠点に活動する、サッカーIQ特化型スクール「デスパシオフットボール」です。\n技術・判断力・戦術理解を大切にし、サッカーの本質を追求しながら、世界で戦える選手の育成を目指しています。\n国境や環境を越え、世界中の選手たちとサッカーを通じて出会い、競い合えることを楽しみにしています。\nサッカーの可能性を、もっと広く。\n世界に挑戦する選手たちと、ピッチで会える日を楽しみにしています！" }
     ]
   },
   U12: {
@@ -335,9 +337,18 @@ function isPendingTeam(team) {
 }
 
 function categoryTeams(model, tournamentId, category) {
-  return model.dataTeams
-    .filter((team) => team.tournament_id === tournamentId && team.category === category && !isPendingTeam(team) && team.hideIntro !== "1")
-    .sort((a, b) => a.block.localeCompare(b.block) || Number(a.slot) - Number(b.slot));
+  const teams = model.dataTeams
+    .filter((team) => team.tournament_id === tournamentId && !isPendingTeam(team) && team.hideIntro !== "1")
+    .filter((team) => category === "All" || team.category === category)
+    .sort((a, b) => a.category.localeCompare(b.category) || a.block.localeCompare(b.block) || Number(a.slot) - Number(b.slot));
+  if (category !== "All") return teams;
+  const seen = new Set();
+  return teams.filter((team) => {
+    const key = String(team.name || "").trim();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 function categoryGroups(model, tournamentId, category) {
@@ -827,14 +838,17 @@ function renderHub(model) {
 function renderCup(model) {
   renderHub(model);
   const tournament = currentTournament(model);
-  const categories = String(tournament?.categories || "").split(",").map((item) => item.trim()).filter(Boolean);
-  if (!categories.includes(state.category)) state.category = categories[0] || "U10";
+  const ageCategories = String(tournament?.categories || "").split(",").map((item) => item.trim()).filter(Boolean);
+  if (!ageCategories.includes(state.ageCategory)) state.ageCategory = ageCategories[0] || "U10";
+  state.category = state.stage === "teams" ? "All" : state.ageCategory;
 
   const categoryBar = document.querySelector("[data-categories]");
   if (categoryBar) {
-    categoryBar.innerHTML = categories.map((category) => `
-      <button type="button" class="${category === state.category ? "is-on" : ""}" data-category="${category}">${category}</button>
-    `).join("");
+    const categories = ["All", ...ageCategories];
+    categoryBar.innerHTML = categories.map((category) => {
+      const locked = state.stage === "teams" && category !== "All";
+      return `<button type="button" class="${category === state.category ? "is-on" : ""}" data-category="${category}"${locked ? " disabled" : ""}>${category}</button>`;
+    }).join("");
   }
   document.querySelectorAll("[data-stage]").forEach((button) => {
     button.classList.toggle("is-on", button.dataset.stage === state.stage);
@@ -880,8 +894,13 @@ function bindHub(getModel) {
 function bindCupPage(model) {
   document.querySelector("[data-categories]")?.addEventListener("click", (event) => {
     const button = event.target.closest("[data-category]");
-    if (!button) return;
-    state.category = button.dataset.category;
+    if (!button || button.disabled) return;
+    if (button.dataset.category === "All") {
+      state.stage = "teams";
+    } else {
+      state.ageCategory = button.dataset.category;
+      if (state.stage === "teams") state.stage = "groups";
+    }
     renderCup(model);
   });
   document.querySelector("[data-stages]")?.addEventListener("click", (event) => {

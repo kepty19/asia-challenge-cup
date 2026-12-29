@@ -44,8 +44,8 @@ const TEAM_I18N = {
     th: { name: "ซีเอ ไอจิ", message: "พวกเราคือ CA Aichi จากเขตนาโกย่า จังหวัดไอจิ ดีเอ็นเอของสโมสรคือการพัฒนาเด็กที่มีประสบการณ์ เรามุ่งมอบชีวิตฟุตบอลที่สูงขึ้นอีกขั้น และสร้างนักเตะที่แข่งในระดับโลกได้" }
   },
   "JP-U10-12": {
-    en: { name: "Despacio", message: "" },
-    th: { name: "เดสปาซิโอ", message: "" }
+    en: { name: "Despacio", message: "Despacio Football is a football-IQ-focused school based in Hiroshima Prefecture.\nWe value technique, decision-making, and tactical understanding, and we aim to develop players who can compete on the world stage while pursuing the essence of football.\nWe look forward to meeting and competing with players from around the world through football, beyond borders and environments.\nBroaden the possibilities of football.\nWe look forward to meeting players who challenge the world, on the pitch!" },
+    th: { name: "เดสปาซิโอ", message: "เดสปาซิโอ ฟุตบอล เป็นโรงเรียนที่เน้นฟุตบอล IQ มีฐานที่จังหวัดฮิโรชิมา\nเราให้ความสำคัญกับเทคนิค การตัดสินใจ และความเข้าใจแท็กติก และมุ่งพัฒนานักเตะที่แข่งในระดับโลกได้ พร้อมไล่ตามแก่นแท้ของฟุตบอล\nเรารอคอยที่จะได้พบและแข่งขันกับนักเตะจากทั่วโลกผ่านฟุตบอล ข้ามพรมแดนและสภาพแวดล้อม\nขยายความเป็นไปได้ของฟุตบอลให้กว้างขึ้น\nเรารอวันที่ได้พบนักเตะที่ท้าทายโลกบนสนาม!" }
   },
   "JP-U12-01": {
     en: { name: "Izumisano JFC", message: "In 2027 the team marks 50 years since its founding. We are a junior football team active in southern Osaka. In this tournament too we will work hard to play good games as a Japanese team." },
