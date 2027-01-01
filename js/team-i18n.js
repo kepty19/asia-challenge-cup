@@ -16,8 +16,8 @@ const TEAM_I18N = {
     th: { name: "วิสเซล โกเบ", message: "พวกเราคือวิสเซล โกเบ รุ่น U-10 เรามุ่งสร้างการเล่นเชิงแท็กติกและวิธีเล่นที่ชัดเจนอย่างมีเจตนา โดยใช้ภารกิจที่เหมาะกับแต่ละสถานการณ์ตามรูปแบบเกมที่เราต้องการ เราจะไม่ปล่อยโอกาสลงแข่งและแลกเปลี่ยนกับทีมต่างประเทศที่ปกติไม่ได้พบกัน และจะทุ่มเทแสดงสิ่งที่สั่งสมมาเพื่อเติบโตผ่านการแข่งขันนี้" }
   },
   "JP-U10-05": {
-    en: { name: "HAPPINESS", message: "" },
-    th: { name: "HAPPINESS", message: "" }
+    en: { name: "HAPPINESS", message: "HAPPINESS, based in Handa, Aichi Prefecture, runs a football school with the concept of bringing energy to children through football. We coach them not only to enjoy football and improve their technique, but also, through building a team, to develop character, grow as individuals, and learn teamwork, respect, and the habit of learning. We will continue activities that value the person-to-person connections gained at HAPPINESS and that let everyone spread happiness together." },
+    th: { name: "HAPPINESS", message: "HAPPINESS ซึ่งตั้งอยู่ที่เมืองฮันดะ จังหวัดไอจิ ดำเนินโรงเรียนฟุตบอลโดยมีแนวคิดในการทำให้เด็ก ๆ มีพลังผ่านฟุตบอล นอกจากจะสนุกกับฟุตบอลและพัฒนาทักษะแล้ว เรายังสอนผ่านการสร้างทีม เพื่อให้นักเรียนได้พัฒนาความเป็นมนุษย์ การเติบโตของแต่ละคน การทำงานเป็นทีม การเคารพ และการเรียนรู้ เราจะให้ความสำคัญกับสายสัมพันธ์ระหว่างผู้คนที่ได้จาก HAPPINESS และจะทำกิจกรรมที่ทุกคนสามารถขยายความสุขไปด้วยกันต่อไป" }
   },
   "JP-U10-06": {
     en: { name: "Tiida Football School", message: "Tiida Football School is based in Osaka and values the idea that each person can shine like the sun. The team name “Tiida” means “sun” in the Okinawan language. Members joining from Okinawa will also take part, and Osaka and Okinawa teammates will fight as one team. On the pitch we will call to one another, show the play we have polished in daily training, and aim for victory in every match. Chibariyo together until the final whistle!" },
@@ -92,8 +92,8 @@ const TEAM_I18N = {
     th: { name: "อาร์ทิสต้า อาซามะ", message: "พวกเราคือ Artista Asama U12 ที่มีฐานที่เมืองโคโมโระ จังหวัดนากาโนะ\nเรามีสามรุ่น คือ ผู้ใหญ่ มัธยมต้น และประถม และมุ่งสร้างสโมสรที่หยั่งรากในชุมชนทุกวัน!\nนักเตะและสตาฟต่างตั้งตารอการแลกเปลี่ยนข้ามจังหวัดและประเทศ และอยากสู้ด้วยใจท้าทายอย่างไม่ย่อท้อ!\nขอบคุณที่ให้โอกาส" }
   },
   "JP-U12-12": {
-    en: { name: "HAPPINESS", message: "" },
-    th: { name: "HAPPINESS", message: "" }
+    en: { name: "HAPPINESS", message: "HAPPINESS, based in Handa, Aichi Prefecture, runs a football school with the concept of bringing energy to children through football. We coach them not only to enjoy football and improve their technique, but also, through building a team, to develop character, grow as individuals, and learn teamwork, respect, and the habit of learning. We will continue activities that value the person-to-person connections gained at HAPPINESS and that let everyone spread happiness together." },
+    th: { name: "HAPPINESS", message: "HAPPINESS ซึ่งตั้งอยู่ที่เมืองฮันดะ จังหวัดไอจิ ดำเนินโรงเรียนฟุตบอลโดยมีแนวคิดในการทำให้เด็ก ๆ มีพลังผ่านฟุตบอล นอกจากจะสนุกกับฟุตบอลและพัฒนาทักษะแล้ว เรายังสอนผ่านการสร้างทีม เพื่อให้นักเรียนได้พัฒนาความเป็นมนุษย์ การเติบโตของแต่ละคน การทำงานเป็นทีม การเคารพ และการเรียนรู้ เราจะให้ความสำคัญกับสายสัมพันธ์ระหว่างผู้คนที่ได้จาก HAPPINESS และจะทำกิจกรรมที่ทุกคนสามารถขยายความสุขไปด้วยกันต่อไป" }
   },
   "TH-U10-01": {
     en: {
