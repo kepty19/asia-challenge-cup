@@ -1081,6 +1081,18 @@ h2.display span { color: var(--rose); font-style: italic; font-family: var(--ser
 }
 .event-grid { grid-template-columns: 1fr 1fr; margin-top: 0; }
 .home-events { padding-top: 56px; }
+.home-gallery { padding-top: 24px; }
+.home-gallery .gallery {
+  grid-template-columns: 1.35fr 1fr 1fr;
+  grid-template-rows: minmax(240px, 28vw) minmax(240px, 28vw);
+  grid-auto-rows: unset;
+}
+.home-gallery .shot:first-child {
+  grid-column: auto;
+  grid-row: 1 / span 2;
+  min-height: 0;
+}
+.home-gallery .shot img { object-position: center 30%; }
 .event-card, .fact-cards article, .format-grid article, .team-card, .block-card, .bracket-match, .result-panel, .partner-cards article {
   background: rgba(255,255,255,.62);
   border: 1px solid var(--line);
@@ -1602,6 +1614,16 @@ body[data-page="message"] .letter { margin-left: 0; margin-right: 0; }
   .portrait { position: static; }
   .gallery { grid-auto-rows: 200px; }
   .shot:first-child { grid-row: auto; min-height: 240px; }
+  .home-gallery .gallery {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: 180px;
+  }
+  .home-gallery .shot:first-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 240px;
+  }
   .partner-lane { padding: 22px 0; }
   .partner-rail { mask-image: none; }
   .nation-card { text-align: center; }
